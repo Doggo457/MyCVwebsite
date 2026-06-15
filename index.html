@@ -4,24 +4,75 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Callum Challinor | Software Developer</title>
-    <!-- jsPDF Library for PDF Generation -->
+    <meta name="description" content="Callum Challinor, final-year BSc (Hons) Software Development student at the University of Stirling. Java &amp; Python developer building distributed systems, compilers, scrapers and full-stack apps. Available for internships and graduate roles.">
+    <meta name="author" content="Callum Challinor">
+    <meta name="theme-color" content="#00ffcc">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2218%22 fill=%22%230a0a0a%22/><text x=%2250%22 y=%2272%22 font-size=%2260%22 font-family=%22monospace%22 fill=%22%2300ffcc%22 text-anchor=%22middle%22>&gt;_</text></svg>">
+
+    <meta property="og:title" content="Callum Challinor | Software Developer">
+    <meta property="og:description" content="Final-year Software Development student. Java &amp; Python developer: distributed systems, compilers, scrapers, full-stack. Open to internships.">
+    <meta property="og:url" content="https://callumchallinor.tiiny.site/" data-id="th-modified">
+    <meta property="og:type" content="website" data-id="th-modified">
+    <meta property="og:image" content="https://callumchallinor.tiiny.site/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Callum Challinor, Software Developer">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Callum Challinor | Software Developer">
+    <meta name="twitter:description" content="Final-year Software Development student. Java &amp; Python developer. Distributed systems, compilers, scrapers, full-stack. Open to internships.">
+    <meta name="twitter:image" content="https://callumchallinor.tiiny.site/og-image.png">
+
+    <!-- PWA / installable -->
+    <link rel="manifest" href="manifest.webmanifest">
+    <meta name="application-name" content="Callum CV">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Callum CV">
+    <link rel="apple-touch-icon" href="https://avatars.githubusercontent.com/u/199126131?s=180&v=4">
+
+    <!-- Structured data for rich search results -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Callum Challinor",
+      "url": "https://callumchallinor.tiiny.site/",
+      "image": "https://avatars.githubusercontent.com/u/199126131?v=4",
+      "jobTitle": "Software Developer",
+      "email": "mailto:callumchallinor456@gmail.com",
+      "telephone": "+447932744970",
+      "address": { "@type": "PostalAddress", "addressLocality": "Falkirk", "addressRegion": "Scotland", "addressCountry": "GB" },
+      "alumniOf": [
+        { "@type": "CollegeOrUniversity", "name": "University of Stirling" },
+        { "@type": "CollegeOrUniversity", "name": "Forth Valley College" }
+      ],
+      "knowsAbout": ["Java", "Python", "C++", "C#", "SQL", "JavaScript", "Distributed Systems", "Compilers", "Machine Learning", "Docker", "Web Scraping"],
+      "sameAs": [
+        "https://github.com/Doggo457",
+        "https://www.linkedin.com/in/callum-challinor-92b51030b/"
+      ]
+    }
+    </script>
+
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         :root {
             --primary: #00ffcc;
             --secondary: #7b2cbf;
+            --primary-rgb: 0, 255, 204;
+            --secondary-rgb: 123, 44, 191;
             --dark: #0a0a0a;
             --darker: #050505;
             --light: #ffffff;
+            --muted: rgba(255, 255, 255, 0.65);
             --glass: rgba(255, 255, 255, 0.05);
             --glass-border: rgba(255, 255, 255, 0.1);
+            --mono: 'SF Mono', 'JetBrains Mono', 'Fira Code', 'Consolas', ui-monospace, monospace;
         }
+
+        html { scroll-behavior: smooth; }
 
         body {
             font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
@@ -31,138 +82,114 @@
             line-height: 1.6;
         }
 
+        ::selection { background: rgba(var(--primary-rgb), 0.3); color: #fff; }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: var(--darker); }
+        ::-webkit-scrollbar-thumb { background: linear-gradient(var(--primary), var(--secondary)); border-radius: 10px; }
+
         /* Particle Canvas Background */
         #particles-canvas {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -1;
-            background: linear-gradient(135deg, #0a0a0a 0%, #1a0033 100%);
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -2;
+            background: radial-gradient(ellipse at 50% -20%, #15032e 0%, #0a0a0a 55%, #050505 100%);
+        }
+
+        /* Mouse-follow glow */
+        #glow {
+            position: fixed; width: 600px; height: 600px; border-radius: 50%;
+            background: radial-gradient(circle, rgba(var(--primary-rgb), 0.07) 0%, transparent 70%);
+            pointer-events: none; z-index: -1; transform: translate(-50%, -50%);
+            transition: opacity 0.4s ease; opacity: 0;
+        }
+
+        /* Scroll progress bar */
+        #progress-bar {
+            position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            z-index: 2000; box-shadow: 0 0 10px var(--primary);
         }
 
         /* Navigation */
         nav {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            padding: 1rem 2rem;
-            background: var(--glass);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid var(--glass-border);
-            z-index: 1000;
+            position: fixed; top: 0; width: 100%; padding: 1rem 2rem;
+            background: rgba(10, 10, 10, 0.4); backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--glass-border); z-index: 1000;
             transition: all 0.3s ease;
         }
+        nav.scrolled { padding: 0.6rem 2rem; background: rgba(8, 8, 12, 0.92); }
 
-        nav.scrolled {
-            padding: 0.5rem 2rem;
-            background: rgba(10, 10, 10, 0.95);
-        }
-
-        .nav-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
+        .nav-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
 
         .logo {
-            font-size: 1.5rem;
-            font-weight: bold;
+            font-family: var(--mono); font-size: 1.4rem; font-weight: bold; letter-spacing: 1px;
+            color: var(--primary);
             background: linear-gradient(135deg, var(--primary), var(--secondary));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+            cursor: pointer; user-select: none; border: none; padding: 0;
         }
 
-        .nav-links {
-            display: flex;
-            gap: 2rem;
-            list-style: none;
+        .hamburger {
+            display: none; background: var(--glass); border: 1px solid var(--glass-border); color: var(--primary);
+            width: 38px; height: 38px; border-radius: 10px; cursor: pointer; font-size: 1.2rem;
+            place-items: center; transition: all 0.3s ease;
         }
+        .hamburger:hover { border-color: var(--primary); }
+        .logo::before { content: '>_ '; opacity: 0.6; }
 
+        .nav-right { display: flex; align-items: center; gap: 1.5rem; }
+        .nav-links { display: flex; gap: 1.6rem; list-style: none; }
         .nav-links a {
-            color: var(--light);
-            text-decoration: none;
-            transition: color 0.3s ease;
-            position: relative;
+            color: var(--light); text-decoration: none; transition: color 0.3s ease;
+            position: relative; font-size: 0.95rem;
         }
-
         .nav-links a::after {
-            content: '';
-            position: absolute;
-            bottom: -5px;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: var(--primary);
-            transition: width 0.3s ease;
+            content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 2px;
+            background: var(--primary); transition: width 0.3s ease;
+        }
+        .nav-links a:hover { color: var(--primary); }
+        .nav-links a:hover::after { width: 100%; }
+
+        .theme-toggle {
+            background: var(--glass); border: 1px solid var(--glass-border); color: var(--primary);
+            width: 38px; height: 38px; border-radius: 10px; cursor: pointer; font-size: 1.1rem;
+            display: grid; place-items: center; transition: all 0.3s ease;
+        }
+        .theme-toggle:hover { border-color: var(--primary); box-shadow: 0 0 14px rgba(var(--primary-rgb), 0.4); transform: rotate(20deg); }
+
+        /* Hero */
+        .hero { min-height: 100vh; display: flex; align-items: center; justify-content: center; position: relative; padding: 6rem 2rem 2rem; }
+        .hero-content { text-align: center; z-index: 1; max-width: 880px; }
+
+        .hero-badge {
+            display: inline-flex; align-items: center; gap: 0.5rem; font-family: var(--mono);
+            font-size: 0.85rem; color: var(--primary); border: 1px solid rgba(var(--primary-rgb), 0.35);
+            background: rgba(var(--primary-rgb), 0.06); padding: 0.4rem 1rem; border-radius: 50px;
+            margin-bottom: 1.5rem; animation: fadeIn 1s ease;
+        }
+        .status-dot { width: 9px; height: 9px; border-radius: 50%; background: #2ecc71; box-shadow: 0 0 0 rgba(46,204,113,0.6); animation: pulse 2s infinite; }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(46,204,113,0.6); }
+            70% { box-shadow: 0 0 0 8px rgba(46,204,113,0); }
+            100% { box-shadow: 0 0 0 0 rgba(46,204,113,0); }
         }
 
-        .nav-links a:hover::after {
-            width: 100%;
-        }
-
-        /* Hero Section */
-        .hero {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            padding: 2rem;
-        }
-
-        .hero-content {
-            text-align: center;
-            z-index: 1;
-            animation: fadeInUp 1s ease;
-        }
-
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
         .glitch {
-            font-size: clamp(2rem, 8vw, 5rem);
-            font-weight: bold;
-            text-transform: uppercase;
-            position: relative;
-            color: var(--light);
-            letter-spacing: 0.05em;
-            animation: glitch-skew 1s infinite linear alternate-reverse;
+            font-size: clamp(2.5rem, 9vw, 5.5rem); font-weight: 800; text-transform: uppercase;
+            position: relative; color: var(--light); letter-spacing: 0.03em; line-height: 1.05;
+            animation: glitch-skew 3s infinite linear alternate-reverse; cursor: pointer; user-select: none;
         }
-
-        .glitch::before,
-        .glitch::after {
-            content: attr(data-text);
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
+        .glitch::before, .glitch::after {
+            content: attr(data-text); position: absolute; top: 0; left: 0; width: 100%; height: 100%;
         }
-
-        .glitch::before {
-            animation: glitch-1 0.5s infinite linear alternate-reverse;
-            color: var(--primary);
-            z-index: -1;
-        }
-
-        .glitch::after {
-            animation: glitch-2 0.5s infinite linear alternate-reverse;
-            color: var(--secondary);
-            z-index: -2;
-        }
+        .glitch::before { animation: glitch-1 2.5s infinite linear alternate-reverse; color: var(--primary); z-index: -1; }
+        .glitch::after { animation: glitch-2 2.5s infinite linear alternate-reverse; color: var(--secondary); z-index: -2; }
+        .glitch.intense::before { animation-duration: 0.35s; }
+        .glitch.intense::after { animation-duration: 0.35s; }
 
         @keyframes glitch-1 {
             0%, 100% { clip-path: inset(0 0 0 0); transform: translate(0); }
@@ -171,7 +198,6 @@
             60% { clip-path: inset(10% 0 60% 0); transform: translate(-2px, 0); }
             80% { clip-path: inset(80% 0 5% 0); transform: translate(2px, 2px); }
         }
-
         @keyframes glitch-2 {
             0%, 100% { clip-path: inset(0 0 0 0); transform: translate(0); }
             20% { clip-path: inset(60% 0 10% 0); transform: translate(2px, -2px); }
@@ -179,1397 +205,1774 @@
             60% { clip-path: inset(70% 0 15% 0); transform: translate(2px, 0); }
             80% { clip-path: inset(5% 0 85% 0); transform: translate(-2px, -2px); }
         }
-
         @keyframes glitch-skew {
             0%, 100% { transform: skew(0deg); }
-            20% { transform: skew(-2deg); }
-            40% { transform: skew(1deg); }
-            60% { transform: skew(-1deg); }
-            80% { transform: skew(2deg); }
+            48% { transform: skew(0deg); }
+            50% { transform: skew(-0.6deg); }
+            52% { transform: skew(0deg); }
         }
 
-        .subtitle {
-            font-size: 1.5rem;
-            color: var(--primary);
-            margin: 1rem 0;
-            opacity: 0;
-            animation: fadeIn 1s ease 0.5s forwards;
+        .role-line {
+            font-family: var(--mono); font-size: clamp(1rem, 3vw, 1.4rem); color: var(--primary);
+            margin: 1.2rem 0 0.5rem; min-height: 1.6em;
         }
+        .role-line .caret { color: var(--secondary); animation: blink 1s step-end infinite; font-weight: bold; }
+        @keyframes blink { 50% { opacity: 0; } }
 
-        @keyframes fadeIn {
-            to { opacity: 1; }
-        }
+        .hero-description { font-size: 1.1rem; color: var(--muted); max-width: 640px; margin: 1rem auto 2rem; }
 
-        .hero-description {
-            font-size: 1.1rem;
-            color: rgba(255, 255, 255, 0.8);
-            max-width: 600px;
-            margin: 1rem auto 2rem;
-            opacity: 0;
-            animation: fadeIn 1s ease 0.7s forwards;
-        }
-
-        .cta-buttons {
-            display: flex;
-            gap: 1rem;
-            justify-content: center;
-            flex-wrap: wrap;
-            opacity: 0;
-            animation: fadeIn 1s ease 0.9s forwards;
-        }
+        .cta-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
 
         .btn {
-            padding: 0.75rem 2rem;
-            border: none;
-            border-radius: 50px;
-            font-size: 1rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            text-decoration: none;
-            display: inline-block;
-            position: relative;
-            overflow: hidden;
+            padding: 0.8rem 1.8rem; border: none; border-radius: 50px; font-size: 0.98rem; font-weight: 600;
+            cursor: pointer; transition: all 0.3s ease; text-decoration: none; display: inline-flex;
+            align-items: center; gap: 0.5rem; position: relative; overflow: hidden; font-family: inherit;
         }
-
-        .btn-primary {
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            color: var(--dark);
-        }
-
-        .btn-secondary {
-            background: transparent;
-            color: var(--light);
-            border: 2px solid var(--primary);
-        }
-
+        .btn-primary { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: #04140f; }
+        .btn-secondary { background: transparent; color: var(--light); border: 2px solid var(--primary); }
+        .btn-ghost { background: var(--glass); color: var(--light); border: 1px solid var(--glass-border); }
         .btn::before {
-            content: '';
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 0;
-            height: 0;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.3);
-            transform: translate(-50%, -50%);
+            content: ''; position: absolute; top: 50%; left: 50%; width: 0; height: 0; border-radius: 50%;
+            background: rgba(255, 255, 255, 0.25); transform: translate(-50%, -50%);
             transition: width 0.5s ease, height 0.5s ease;
         }
+        .btn:hover::before { width: 320px; height: 320px; }
+        .btn:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(var(--primary-rgb), 0.3); }
+        .btn span, .btn svg { position: relative; z-index: 1; }
 
-        .btn:hover::before {
-            width: 300px;
-            height: 300px;
+        .scroll-hint {
+            position: absolute; bottom: 1.8rem; left: 50%; transform: translateX(-50%);
+            color: var(--muted); font-family: var(--mono); font-size: 0.8rem; animation: bob 2s infinite;
+            text-align: center;
         }
-
-        .btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 30px rgba(0, 255, 204, 0.3);
-        }
+        @keyframes bob { 0%, 100% { transform: translate(-50%, 0); } 50% { transform: translate(-50%, 8px); } }
 
         /* Sections */
-        section {
-            padding: 5rem 2rem;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
+        section { padding: 5rem 2rem; max-width: 1200px; margin: 0 auto; }
         .section-title {
-            font-size: 2.5rem;
-            text-align: center;
-            margin-bottom: 3rem;
-            position: relative;
-            display: inline-block;
-            width: 100%;
+            font-size: clamp(1.8rem, 5vw, 2.6rem); text-align: center; margin-bottom: 0.6rem; position: relative;
         }
+        .section-title .tag { font-family: var(--mono); color: var(--secondary); font-weight: 400; }
+        .section-sub { text-align: center; color: var(--muted); font-family: var(--mono); font-size: 0.9rem; margin-bottom: 3rem; }
 
-        .section-title::after {
-            content: '';
-            position: absolute;
-            bottom: -10px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 100px;
-            height: 3px;
-            background: linear-gradient(90deg, var(--primary), var(--secondary));
+        /* Terminal */
+        .terminal-wrap { max-width: 860px; margin: 0 auto; }
+        .terminal {
+            background: rgba(6, 8, 12, 0.92); border: 1px solid var(--glass-border); border-radius: 12px;
+            overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(var(--primary-rgb),0.08);
+            font-family: var(--mono);
         }
-
-        /* Skills Section */
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-            margin-top: 2rem;
+        .terminal-bar {
+            display: flex; align-items: center; gap: 0.5rem; padding: 0.45rem 0.55rem 0.45rem 0.9rem;
+            background: rgba(255,255,255,0.04); border-bottom: 1px solid var(--glass-border);
         }
-
-        .skill-card {
-            background: var(--glass);
-            backdrop-filter: blur(10px);
-            border: 1px solid var(--glass-border);
-            border-radius: 15px;
-            padding: 2rem;
-            text-align: center;
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
+        .terminal-title { color: var(--muted); font-size: 0.82rem; font-family: var(--mono); display: flex; align-items: center; gap: 0.5rem; }
+        .terminal-title::before { content: '>_'; color: var(--primary); opacity: 0.7; }
+        .term-controls { margin-left: auto; display: flex; gap: 0.3rem; }
+        .term-btn {
+            width: 26px; height: 19px; display: grid; place-items: center; border-radius: 4px;
+            font-family: var(--mono); font-size: 0.7rem; line-height: 1; color: rgba(255,255,255,0.55);
+            background: rgba(255,255,255,0.06); border: 1px solid var(--glass-border); transition: all 0.2s ease;
         }
-
-        .skill-card::before {
-            content: '';
-            position: absolute;
-            top: -2px;
-            left: -2px;
-            right: -2px;
-            bottom: -2px;
-            background: linear-gradient(45deg, var(--primary), var(--secondary));
-            border-radius: 15px;
-            opacity: 0;
-            z-index: -1;
-            transition: opacity 0.3s ease;
+        .term-btn:hover { background: rgba(255,255,255,0.12); color: #fff; }
+        .term-btn.close:hover { background: #e0492f; border-color: #e0492f; color: #fff; }
+        .terminal-body {
+            padding: 1.1rem 1.2rem; height: 360px; overflow-y: auto; overflow-x: auto; font-size: 0.86rem; line-height: 1.65;
         }
-
-        .skill-card:hover::before {
-            opacity: 1;
+        .terminal-body::-webkit-scrollbar { width: 8px; height: 8px; }
+        .t-line { white-space: pre; }
+        .t-prompt { color: var(--primary); }
+        .t-path { color: var(--secondary); }
+        .t-cmd { color: #fff; }
+        .t-out { color: rgba(255,255,255,0.82); }
+        .t-out .hl { color: var(--primary); }
+        .t-err { color: #ff7b72; }
+        .t-input-line { display: flex; align-items: center; gap: 0.5rem; }
+        .t-input {
+            flex: 1; background: transparent; border: none; outline: none; color: #fff;
+            font-family: var(--mono); font-size: 0.86rem; caret-color: var(--primary);
         }
+        .terminal-hint { text-align: center; color: var(--muted); font-family: var(--mono); font-size: 0.78rem; margin-top: 0.8rem; }
+        .terminal-hint b { color: var(--primary); }
 
-        .skill-card:hover {
-            transform: translateY(-10px);
-            background: rgba(255, 255, 255, 0.1);
+        /* About */
+        .about-content { display: grid; grid-template-columns: 1fr 1.6fr; gap: 3rem; align-items: center; }
+        .about-card {
+            background: var(--glass); border: 1px solid var(--glass-border); border-radius: 16px; padding: 1.5rem;
+            font-family: var(--mono); font-size: 0.82rem; box-shadow: 0 20px 50px rgba(0,0,0,0.4);
         }
-
-        .skill-icon {
-            font-size: 3rem;
-            margin-bottom: 1rem;
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
+        .about-card .k { color: var(--primary); }
+        .about-card .v { color: var(--light); }
+        .about-card .row { display: flex; justify-content: space-between; gap: 1rem; padding: 0.35rem 0; border-bottom: 1px dashed rgba(255,255,255,0.07); }
+        .about-card .row:last-child { border-bottom: none; }
+        .about-avatar {
+            width: 100%; aspect-ratio: 1; border-radius: 14px; margin-bottom: 1.2rem;
+            background: linear-gradient(135deg, rgba(var(--primary-rgb),0.15), rgba(var(--secondary-rgb),0.15));
+            border: 1px solid var(--glass-border); display: grid; place-items: center; overflow: hidden; position: relative;
         }
-
-        .skill-name {
-            font-size: 1.3rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .skill-level {
-            width: 100%;
-            height: 8px;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 10px;
-            overflow: hidden;
-            margin-top: 1rem;
-        }
-
-        .skill-progress {
-            height: 100%;
-            background: linear-gradient(90deg, var(--primary), var(--secondary));
-            border-radius: 10px;
-            animation: fillProgress 2s ease forwards;
-        }
-
-        @keyframes fillProgress {
-            from { width: 0; }
-        }
-
-        /* Projects Section */
-        .projects-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-        }
-
-        .project-card {
-            background: var(--glass);
-            backdrop-filter: blur(10px);
-            border: 1px solid var(--glass-border);
-            border-radius: 15px;
-            overflow: hidden;
-            transition: all 0.3s ease;
-            cursor: pointer;
-        }
-
-        .project-card:hover {
-            transform: scale(1.05);
-            box-shadow: 0 20px 40px rgba(0, 255, 204, 0.2);
-        }
-
-        .project-header {
-            padding: 1.5rem;
-            background: linear-gradient(135deg, rgba(0, 255, 204, 0.1), rgba(123, 44, 191, 0.1));
-        }
-
-        .project-title {
-            font-size: 1.5rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .project-tech {
-            display: flex;
-            gap: 0.5rem;
-            flex-wrap: wrap;
-        }
-
-        .tech-tag {
-            padding: 0.25rem 0.75rem;
-            background: rgba(0, 255, 204, 0.2);
-            border-radius: 20px;
-            font-size: 0.85rem;
-        }
-
-        .project-body {
-            padding: 1.5rem;
-        }
-
-        .project-description {
-            color: rgba(255, 255, 255, 0.8);
-            line-height: 1.6;
-        }
-
-        /* About Section */
-        .about-content {
-            display: grid;
-            grid-template-columns: 1fr 2fr;
-            gap: 3rem;
-            align-items: center;
-        }
-
-        .about-image {
-            position: relative;
-        }
-
-        .image-container {
-            width: 250px;
-            height: 250px;
-            margin: 0 auto;
-            border-radius: 20px;
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            padding: 3px;
-            animation: float 3s ease-in-out infinite;
-            position: relative;
-        }
-
-        @keyframes float {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-20px); }
-        }
-
-        .image-container > div {
-            width: 100%;
-            height: 100%;
-            background: rgba(10, 10, 10, 0.9);
-            border-radius: 17px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .image-container > div::after {
-            content: '';
-            position: absolute;
-            width: 120px;
-            height: 120px;
-            /* Using VS Code logo from CDN - replace with your own hosted image if preferred */
-            background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Visual_Studio_Code_1.35_icon.svg/512px-Visual_Studio_Code_1.35_icon.svg.png');
-            background-size: contain;
-            background-repeat: no-repeat;
-            background-position: center;
-        }
-
+        .about-avatar img { width: 100%; height: 100%; object-fit: cover; }
         .about-text h3 {
-            font-size: 2rem;
-            margin-bottom: 1rem;
+            font-size: 1.7rem; margin-bottom: 1rem; color: var(--primary);
             background: linear-gradient(135deg, var(--primary), var(--secondary));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
         }
+        .about-text p { color: var(--muted); line-height: 1.8; margin-bottom: 1rem; }
 
-        .about-text p {
-            color: rgba(255, 255, 255, 0.8);
-            line-height: 1.8;
-            margin-bottom: 1rem;
-        }
-
-        .stats {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 1rem;
-            margin-top: 2rem;
-        }
-
+        /* Stats */
+        .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; margin-top: 3.5rem; }
         .stat {
-            text-align: center;
-            padding: 1rem;
-            background: var(--glass);
-            border-radius: 10px;
-            border: 1px solid var(--glass-border);
+            text-align: center; padding: 1.4rem 0.8rem; background: var(--glass); border-radius: 14px;
+            border: 1px solid var(--glass-border); transition: all 0.3s ease;
         }
+        .stat:hover { transform: translateY(-6px); border-color: rgba(var(--primary-rgb), 0.5); box-shadow: 0 14px 30px rgba(var(--primary-rgb),0.12); }
+        .stat-value { font-size: 2.2rem; font-weight: 800; font-family: var(--mono); color: var(--primary);
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .stat-label { font-size: 0.82rem; color: var(--muted); margin-top: 0.3rem; }
 
-        .stat-value {
-            font-size: 2rem;
-            font-weight: bold;
-            color: var(--primary);
+        /* Skills */
+        .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
+        .skill-card {
+            background: var(--glass); border: 1px solid var(--glass-border); border-radius: 15px; padding: 1.6rem;
+            transition: all 0.3s ease; position: relative; overflow: hidden;
         }
-
-        .stat-label {
-            font-size: 0.9rem;
-            color: rgba(255, 255, 255, 0.6);
+        .skill-card::before {
+            content: ''; position: absolute; inset: 0; border-radius: 15px; padding: 1px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor; mask-composite: exclude; opacity: 0; transition: opacity 0.3s ease;
         }
-
-        /* Contact Section */
-        .contact-content {
-            text-align: center;
-            max-width: 600px;
-            margin: 0 auto;
+        .skill-card:hover::before { opacity: 1; }
+        .skill-card:hover { transform: translateY(-8px); background: rgba(255,255,255,0.07); }
+        .skill-head { display: flex; align-items: center; gap: 0.8rem; margin-bottom: 0.5rem; }
+        .skill-icon {
+            font-family: var(--mono); font-size: 1.3rem; font-weight: bold; width: 46px; height: 46px;
+            display: grid; place-items: center; border-radius: 10px; flex-shrink: 0;
+            background: rgba(var(--primary-rgb), 0.1); color: var(--primary); border: 1px solid rgba(var(--primary-rgb),0.25);
         }
+        .skill-name { font-size: 1.2rem; }
+        .skill-card p { color: var(--muted); font-size: 0.9rem; margin: 0.5rem 0 1rem; }
+        .skill-level { width: 100%; height: 7px; background: rgba(255,255,255,0.08); border-radius: 10px; overflow: hidden; }
+        .skill-progress { height: 100%; width: 0; background: linear-gradient(90deg, var(--primary), var(--secondary)); border-radius: 10px; transition: width 1.4s cubic-bezier(.2,.8,.2,1); }
+        .skill-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.9rem; }
+        .skill-tags span { font-family: var(--mono); font-size: 0.72rem; padding: 0.2rem 0.6rem; border-radius: 6px; background: rgba(var(--secondary-rgb),0.18); color: #d9c6ff; }
 
-        .contact-info {
-            display: flex;
-            justify-content: center;
-            gap: 2rem;
-            margin: 2rem 0;
-            flex-wrap: wrap;
+        /* Projects */
+        .filter-bar { display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: center; margin-bottom: 2.2rem; }
+        .filter-btn {
+            font-family: var(--mono); font-size: 0.82rem; padding: 0.45rem 1rem; border-radius: 50px; cursor: pointer;
+            background: var(--glass); border: 1px solid var(--glass-border); color: var(--muted); transition: all 0.25s ease;
         }
+        .filter-btn.active, .filter-btn:hover { color: var(--primary); border-color: rgba(var(--primary-rgb),0.5); background: rgba(var(--primary-rgb),0.08); }
 
+        .projects-container { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.5rem; }
+        .project-card {
+            background: var(--glass); border: 1px solid var(--glass-border); border-radius: 15px; overflow: hidden;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease; display: flex; flex-direction: column;
+        }
+        .project-card:hover { border-color: rgba(var(--primary-rgb), 0.5); box-shadow: 0 20px 45px rgba(0,0,0,0.45); }
+        .project-card.featured-badge { position: relative; }
+        .project-card.featured-badge::after {
+            content: '★ featured'; position: absolute; top: 0.9rem; right: 0.9rem; font-family: var(--mono);
+            font-size: 0.68rem; color: var(--primary); background: rgba(var(--primary-rgb),0.12);
+            border: 1px solid rgba(var(--primary-rgb),0.3); padding: 0.15rem 0.5rem; border-radius: 6px;
+        }
+        .project-header { padding: 1.4rem 1.4rem 0.8rem; }
+        .project-cat { font-family: var(--mono); font-size: 0.72rem; color: var(--secondary); text-transform: uppercase; letter-spacing: 1px; }
+        .project-title { font-size: 1.25rem; margin: 0.3rem 0 0.7rem; }
+        .project-tech { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+        .tech-tag { font-family: var(--mono); padding: 0.2rem 0.6rem; background: rgba(var(--primary-rgb), 0.1); border: 1px solid rgba(var(--primary-rgb),0.2); border-radius: 6px; font-size: 0.74rem; color: var(--primary); }
+        .project-body { padding: 0.4rem 1.4rem 1.2rem; flex: 1; display: flex; flex-direction: column; }
+        .project-description { color: var(--muted); font-size: 0.92rem; margin-bottom: 0.9rem; }
+        .project-highlights { list-style: none; margin-bottom: 1rem; }
+        .project-highlights li { color: rgba(255,255,255,0.78); font-size: 0.85rem; padding-left: 1.1rem; position: relative; margin-bottom: 0.3rem; }
+        .project-highlights li::before { content: '▸'; position: absolute; left: 0; color: var(--primary); }
+        .project-actions { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; padding-top: 0.4rem; }
+        .project-link {
+            font-family: var(--mono); font-size: 0.84rem; color: var(--primary); text-decoration: none;
+            display: inline-flex; align-items: center; gap: 0.4rem; transition: gap 0.25s ease;
+        }
+        .project-link:hover { gap: 0.7rem; }
+        .case-btn {
+            font-family: var(--mono); font-size: 0.8rem; cursor: pointer; color: var(--light);
+            background: rgba(var(--primary-rgb), 0.1); border: 1px solid rgba(var(--primary-rgb), 0.3);
+            border-radius: 50px; padding: 0.4rem 0.9rem; transition: all 0.25s ease;
+        }
+        .case-btn:hover { background: rgba(var(--primary-rgb), 0.2); border-color: var(--primary); transform: translateY(-2px); }
+
+        /* Live GitHub */
+        .live-head { display: flex; align-items: center; justify-content: center; gap: 0.6rem; margin: 4rem 0 0.4rem; font-family: var(--mono); color: var(--primary); }
+        .live-pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--primary); animation: pulse 2s infinite; }
+        .repo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; margin-top: 1.6rem; }
+        .repo-card {
+            background: rgba(255,255,255,0.03); border: 1px solid var(--glass-border); border-radius: 12px; padding: 1.1rem;
+            text-decoration: none; color: inherit; transition: all 0.25s ease; display: flex; flex-direction: column; min-height: 130px;
+        }
+        .repo-card:hover { transform: translateY(-4px); border-color: rgba(var(--primary-rgb),0.45); background: rgba(255,255,255,0.06); }
+        .repo-name { font-family: var(--mono); color: var(--primary); font-size: 0.95rem; margin-bottom: 0.4rem; word-break: break-word; }
+        .repo-desc { color: var(--muted); font-size: 0.82rem; flex: 1; }
+        .repo-meta { display: flex; align-items: center; gap: 1rem; margin-top: 0.8rem; font-family: var(--mono); font-size: 0.74rem; color: var(--muted); }
+        .repo-lang { display: inline-flex; align-items: center; gap: 0.35rem; }
+        .lang-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--primary); }
+        .repo-loading { text-align: center; color: var(--muted); font-family: var(--mono); padding: 2rem; grid-column: 1 / -1; }
+
+        /* Now building ticker */
+        .now-building { text-align: center; font-family: var(--mono); font-size: 0.85rem; color: var(--muted); margin: 1rem 0 0; min-height: 1.2em; }
+        .now-building a { color: var(--primary); text-decoration: none; }
+        .now-building a:hover { text-decoration: underline; }
+        .now-building .nb-dot { color: var(--primary); animation: blink 1.2s step-end infinite; }
+
+        /* Language breakdown */
+        .lang-breakdown { max-width: 680px; margin: 1.8rem auto 0; display: grid; gap: 0.55rem; }
+        .lang-breakdown .lb-title { font-family: var(--mono); font-size: 0.78rem; color: var(--muted); text-align: center; margin-bottom: 0.3rem; }
+        .lang-row { display: grid; grid-template-columns: 96px 1fr 42px; align-items: center; gap: 0.7rem; font-family: var(--mono); font-size: 0.78rem; }
+        .lang-name { color: var(--light); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .lang-track { height: 8px; background: rgba(255, 255, 255, 0.08); border-radius: 6px; overflow: hidden; }
+        .lang-fill { height: 100%; width: 0; border-radius: 6px; transition: width 1.2s cubic-bezier(.2,.8,.2,1); }
+        .lang-pct { color: var(--muted); text-align: right; }
+        @media (max-width: 480px) { .lang-row { grid-template-columns: 80px 1fr 38px; } }
+
+        /* Coursework */
+        .coursework-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+        .course-card {
+            background: var(--glass); border: 1px solid var(--glass-border); border-radius: 12px; padding: 1.3rem;
+            transition: all 0.25s ease;
+        }
+        .course-card:hover { transform: translateY(-5px); border-color: rgba(var(--secondary-rgb),0.5); }
+        .course-card .num { font-family: var(--mono); color: var(--secondary); font-size: 0.8rem; }
+        .course-card h4 { font-size: 1.05rem; margin: 0.3rem 0 0.4rem; }
+        .course-card p { color: var(--muted); font-size: 0.85rem; }
+
+        /* Contact */
+        .contact-content { text-align: center; max-width: 720px; margin: 0 auto; }
+        .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin: 2.2rem 0; }
         .contact-item {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            color: rgba(255, 255, 255, 0.8);
+            display: flex; align-items: center; gap: 0.8rem; padding: 1rem 1.2rem; background: var(--glass);
+            border: 1px solid var(--glass-border); border-radius: 12px; text-align: left; transition: all 0.25s ease;
         }
+        .contact-item:hover { border-color: rgba(var(--primary-rgb),0.5); transform: translateY(-3px); }
+        .contact-item .ci-icon { font-size: 1.3rem; width: 42px; height: 42px; display: grid; place-items: center; border-radius: 10px; background: rgba(var(--primary-rgb),0.1); flex-shrink: 0; }
+        .contact-item .ci-label { font-family: var(--mono); font-size: 0.72rem; color: var(--muted); }
+        .contact-item a, .contact-item span.ci-val { color: var(--light); text-decoration: none; font-size: 0.92rem; word-break: break-all; }
+        .contact-item a:hover { color: var(--primary); }
 
-        .contact-item a {
-            color: var(--primary);
-            text-decoration: none;
-            transition: color 0.3s ease;
-        }
+        footer { text-align: center; padding: 2.5rem 2rem; border-top: 1px solid var(--glass-border); color: var(--muted); font-family: var(--mono); font-size: 0.85rem; }
+        footer .heart { color: var(--primary); }
 
-        .contact-item a:hover {
-            color: var(--secondary);
-        }
-
-        /* Footer */
-        footer {
-            text-align: center;
-            padding: 2rem;
-            border-top: 1px solid var(--glass-border);
-            color: rgba(255, 255, 255, 0.6);
-        }
-
-        /* CV Modal Styles */
-        .cv-modal {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.9);
-            z-index: 10000;
-            overflow-y: auto;
-            animation: fadeIn 0.3s ease;
-        }
-
-        .cv-modal.active {
-            display: block;
-        }
-
+        /* CV Modal */
+        .cv-modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.92); z-index: 10000; overflow-y: auto; animation: fadeIn 0.3s ease; backdrop-filter: blur(4px); }
+        .cv-modal.active { display: block; }
         .cv-content {
-            max-width: 900px;
-            margin: 2rem auto;
-            padding: 3rem;
-            background: linear-gradient(135deg, rgba(10, 10, 10, 0.98), rgba(20, 10, 30, 0.98));
-            border: 1px solid var(--glass-border);
-            border-radius: 15px;
-            position: relative;
-            color: var(--light);
-            backdrop-filter: blur(10px);
+            max-width: 900px; margin: 2rem auto; padding: 3rem; position: relative; color: var(--light);
+            background: linear-gradient(160deg, rgba(12,12,16,0.99), rgba(20,12,30,0.99));
+            border: 1px solid var(--glass-border); border-radius: 16px;
         }
+        .cv-close { position: absolute; top: 1rem; right: 1.4rem; font-size: 2rem; color: var(--primary); cursor: pointer; background: none; border: none; transition: transform 0.3s ease; line-height: 1; }
+        .cv-close:hover { transform: rotate(90deg); }
+        .cv-header { text-align: center; margin-bottom: 2rem; padding-bottom: 1.2rem; border-bottom: 2px solid var(--glass-border); }
+        .cv-header h2 { font-size: 2.2rem; color: var(--primary); background: linear-gradient(135deg, var(--primary), var(--secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .cv-header p { color: var(--primary); font-size: 1.05rem; margin-top: 0.3rem; }
+        .cv-header .cv-contact { color: var(--muted); font-size: 0.85rem; margin-top: 0.6rem; font-family: var(--mono); }
+        .cv-section { margin-bottom: 1.8rem; }
+        .cv-section h3 { color: var(--primary); font-size: 1.25rem; margin-bottom: 0.8rem; padding-bottom: 0.4rem; border-bottom: 1px solid var(--glass-border); }
+        .cv-section p, .cv-section li { color: rgba(255,255,255,0.9); line-height: 1.75; margin-bottom: 0.4rem; font-size: 0.95rem; }
+        .cv-section ul { list-style: none; padding-left: 0; }
+        .cv-section li.bullet::before { content: '▸ '; color: var(--primary); font-weight: bold; }
+        .cv-job-title { color: #fff; font-weight: 600; margin-top: 0.8rem; }
+        .cv-job-meta { color: var(--muted); font-size: 0.85rem; font-family: var(--mono); margin-bottom: 0.3rem; }
+        .cv-actions { display: flex; gap: 1rem; justify-content: center; margin-top: 2rem; flex-wrap: wrap; }
+        .cv-download { padding: 0.75rem 1.6rem; background: linear-gradient(135deg, var(--primary), var(--secondary)); color: #04140f; border: none; border-radius: 50px; font-weight: 600; cursor: pointer; transition: all 0.3s ease; font-family: inherit; }
+        .cv-download:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(var(--primary-rgb),0.3); }
 
-        .cv-close {
-            position: absolute;
-            top: 1rem;
-            right: 1.5rem;
-            font-size: 2rem;
-            color: var(--primary);
-            cursor: pointer;
-            background: none;
-            border: none;
-            transition: transform 0.3s ease;
+        /* fade-in on scroll */
+        .fade-in { opacity: 0; transform: translateY(30px); transition: all 0.7s cubic-bezier(.2,.8,.2,1); }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+        /* Easter egg overlays */
+        #matrix-canvas, #glorp-overlay { position: fixed; inset: 0; z-index: 9000; }
+        #glorp-overlay {
+            display: none; place-items: center; background: rgba(5,0,15,0.92);
+            font-family: var(--mono); text-align: center; cursor: pointer;
         }
-
-        .cv-close:hover {
-            transform: rotate(90deg);
+        #glorp-overlay.show { display: grid; }
+        #glorp-overlay .glorp-text {
+            font-size: clamp(2.5rem, 12vw, 8rem); font-weight: 900; text-transform: uppercase; color: var(--primary);
+            text-shadow: 4px 0 var(--secondary), -4px 0 #ff5f56; animation: glitch-skew 0.3s infinite;
         }
+        #glorp-overlay small { display: block; color: var(--muted); font-size: 1rem; margin-top: 1rem; }
 
-        .cv-header {
-            text-align: center;
-            margin-bottom: 2rem;
-            padding-bottom: 1rem;
-            border-bottom: 2px solid var(--glass-border);
+        @media (max-width: 820px) {
+            .about-content { grid-template-columns: 1fr; }
+            .stats { grid-template-columns: repeat(2, 1fr); }
         }
-
-        .cv-header h2 {
-            font-size: 2.5rem;
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            margin-bottom: 0.5rem;
-        }
-
-        .cv-header p {
-            color: var(--primary);
-            font-size: 1.2rem;
-        }
-
-        .cv-section {
-            margin-bottom: 2rem;
-        }
-
-        .cv-section h3 {
-            color: var(--primary);
-            font-size: 1.5rem;
-            margin-bottom: 1rem;
-            padding-bottom: 0.5rem;
-            border-bottom: 1px solid var(--glass-border);
-        }
-
-        .cv-section p, .cv-section li {
-            color: rgba(255, 255, 255, 0.9);
-            line-height: 1.8;
-            margin-bottom: 0.5rem;
-        }
-
-        .cv-section ul {
-            list-style: none;
-            padding-left: 0;
-        }
-
-        .cv-section li::before {
-            content: '▸ ';
-            color: var(--primary);
-            font-weight: bold;
-        }
-
-        .cv-actions {
-            display: flex;
-            gap: 1rem;
-            justify-content: center;
-            margin-top: 2rem;
-            flex-wrap: wrap;
-        }
-
-        .cv-download {
-            padding: 0.75rem 2rem;
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            color: var(--dark);
-            border: none;
-            border-radius: 50px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            text-decoration: none;
-        }
-
-        .cv-download:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 30px rgba(0, 255, 204, 0.3);
-        }
-
         @media (max-width: 768px) {
-            .cv-content {
-                margin: 1rem;
-                padding: 2rem 1.5rem;
-            }
-
-            .cv-header h2 {
-                font-size: 1.8rem;
-            }
-
-            .cv-actions {
-                flex-direction: column;
-            }
-        }
-
-        /* Mobile Responsive */
-        @media (max-width: 768px) {
+            .hamburger { display: grid; }
             .nav-links {
-                display: none;
+                position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 0;
+                background: rgba(8, 8, 12, 0.97); backdrop-filter: blur(12px);
+                border-bottom: 1px solid var(--glass-border);
+                max-height: 0; overflow: hidden; padding: 0 2rem; transition: max-height 0.35s ease, padding 0.35s ease;
             }
-
-            .about-content {
-                grid-template-columns: 1fr;
-                text-align: center;
-            }
-
-            .stats {
-                grid-template-columns: 1fr;
-            }
-
-            .glitch {
-                font-size: 2.5rem;
-            }
+            .nav-links.open { max-height: 380px; padding: 0.4rem 2rem 1rem; }
+            .nav-links li { padding: 0.7rem 0; border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
+            .nav-links a { display: block; }
+            section { padding: 4rem 1.2rem; }
+            .cv-content { margin: 1rem; padding: 2rem 1.4rem; }
+            .cv-header h2 { font-size: 1.7rem; }
+            .cv-actions { flex-direction: column; }
         }
 
-        /* Scroll Animation */
-        .fade-in {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: all 0.6s ease;
+        /* Gradient-text + mask fallbacks for unsupported engines / forced-colors */
+        @media (forced-colors: active) {
+            .logo, .about-text h3, .stat-value, .cv-header h2 { -webkit-text-fill-color: currentColor; }
+        }
+        @supports not ((-webkit-mask-composite: xor) or (mask-composite: exclude)) {
+            .skill-card::before { display: none; }
+            .skill-card:hover { border-color: rgba(var(--primary-rgb), 0.5); }
         }
 
-        .fade-in.visible {
-            opacity: 1;
-            transform: translateY(0);
+        /* Command palette (Ctrl/Cmd + K) */
+        .palette-modal { display: none; position: fixed; inset: 0; z-index: 11000; background: rgba(0,0,0,0.55); backdrop-filter: blur(4px); animation: fadeIn 0.15s ease; }
+        .palette-modal.active { display: block; }
+        .palette-box { max-width: 560px; margin: 12vh auto 0; background: rgba(10,12,18,0.98); border: 1px solid var(--glass-border); border-radius: 14px; overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,0.65); }
+        .palette-box input { width: 100%; padding: 1rem 1.2rem; background: transparent; border: none; border-bottom: 1px solid var(--glass-border); color: #fff; font-family: var(--mono); font-size: 1rem; outline: none; }
+        .palette-list { max-height: 320px; overflow-y: auto; padding: 0.4rem; }
+        .palette-item { display: flex; align-items: center; gap: 0.7rem; padding: 0.7rem 0.9rem; border-radius: 8px; cursor: pointer; font-size: 0.92rem; color: var(--muted); }
+        .palette-item .pi-ic { color: var(--primary); font-family: var(--mono); width: 1.1em; text-align: center; }
+        .palette-item.sel, .palette-item:hover { background: rgba(var(--primary-rgb), 0.14); color: #fff; }
+        .palette-empty { padding: 1.2rem; text-align: center; color: var(--muted); font-family: var(--mono); font-size: 0.85rem; }
+
+        /* Snake mini-game */
+        .game-overlay { display: none; position: fixed; inset: 0; z-index: 11000; background: rgba(3,4,8,0.92); backdrop-filter: blur(3px); place-items: center; }
+        .game-overlay.active { display: grid; }
+        .game-panel { text-align: center; font-family: var(--mono); padding: 1rem; }
+        .game-panel h3 { color: var(--primary); font-size: 1.3rem; margin-bottom: 0.2rem; letter-spacing: 3px; }
+        .game-panel .g-sub { color: var(--muted); font-size: 0.76rem; margin-bottom: 0.9rem; }
+        #gameCanvas { background: rgba(255,255,255,0.03); border: 1px solid rgba(var(--primary-rgb), 0.3); border-radius: 10px; box-shadow: 0 0 40px rgba(var(--primary-rgb), 0.15); touch-action: none; max-width: 90vw; max-height: 60vh; }
+        .game-hud { display: flex; justify-content: space-between; max-width: 400px; margin: 0.7rem auto 0; color: var(--muted); font-size: 0.82rem; }
+        .game-hud .hl { color: var(--primary); }
+        .game-msg { color: #fff; font-size: 0.88rem; margin-top: 0.6rem; min-height: 1.3em; }
+
+        /* CRT scanline overlay */
+        #crt { display: none; position: fixed; inset: 0; z-index: 8500; pointer-events: none; }
+        #crt.on { display: block; }
+        #crt::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(rgba(255,255,255,0.04) 0 1px, transparent 1px 3px); }
+        #crt::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at center, transparent 58%, rgba(0,0,0,0.4) 100%); animation: crtflicker 4s infinite; }
+        @keyframes crtflicker { 0%,100% { opacity: 1; } 50% { opacity: 0.93; } }
+
+        /* Respect reduced motion */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.04s !important; }
+            .glitch { animation: none !important; }
+            .glitch::before, .glitch::after { display: none !important; }
+            #crt::after { animation: none !important; }
+            html { scroll-behavior: auto !important; }
         }
-        
-        /* Print Styles */
+
+        /* Print (CV only) */
         @media print {
-            body * {
-                visibility: hidden;
-            }
-            
-            .cv-modal, .cv-modal * {
-                visibility: visible;
-            }
-            
-            .cv-modal {
-                display: block !important;
-                position: absolute;
-                left: 0;
-                top: 0;
-                background: white !important;
-            }
-            
-            .cv-content {
-                background: white !important;
-                color: black !important;
-                border: none !important;
-                box-shadow: none !important;
-                max-width: 100% !important;
-                margin: 0 !important;
-                padding: 20px !important;
-            }
-            
-            .cv-close, .cv-actions {
-                display: none !important;
-            }
-            
-            .cv-section h3 {
-                color: #333 !important;
-                border-bottom: 2px solid #333 !important;
-            }
-            
-            .cv-section p, .cv-section li {
-                color: #000 !important;
-            }
-            
-            a {
-                color: #0066cc !important;
-            }
+            body * { visibility: hidden; }
+            #cvModal, #cvModal * { visibility: visible; }
+            #cvModal { display: block !important; position: absolute; left: 0; top: 0; background: #fff !important; }
+            #cvModal .cv-content { background: #fff !important; color: #000 !important; border: none !important; max-width: 100% !important; margin: 0 !important; padding: 18px !important; }
+            .cv-close, .cv-actions { display: none !important; }
+            .cv-header h2 { -webkit-text-fill-color: #111 !important; color: #111 !important; }
+            .cv-header p, .cv-section h3 { color: #111 !important; }
+            .cv-section h3 { border-bottom: 2px solid #333 !important; }
+            .cv-section p, .cv-section li, .cv-job-title, .cv-job-meta, .cv-header .cv-contact { color: #000 !important; }
+            .cv-section li.bullet::before { color: #333 !important; }
+            a { color: #06c !important; }
         }
     </style>
+    <script defer data-domain="callumchallinor.tiiny.site" src="https://analytics.tiiny.site/js/plausible.js"></script>
 </head>
 <body>
     <canvas id="particles-canvas"></canvas>
+    <div id="glow"></div>
+    <div id="progress-bar"></div>
 
     <nav id="navbar">
         <div class="nav-container">
-            <div class="logo">CC</div>
-            <ul class="nav-links">
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#coursework">Coursework</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
+            <button class="logo" type="button" onclick="scrollToId('home')" aria-label="Back to top">callum</button>
+            <div class="nav-right">
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#terminal">Terminal</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#coursework">Coursework</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">☰</button>
+                <button class="theme-toggle" onclick="toggleTheme()" title="Toggle accent colour" aria-label="Toggle theme">◐</button>
+            </div>
         </div>
     </nav>
 
+    <!-- HERO -->
     <section id="home" class="hero">
         <div class="hero-content">
-            <h1 class="glitch" data-text="Callum Challinor">Callum Challinor</h1>
-            <p class="subtitle">Software Developer</p>
-            <p class="hero-description">
-                Third-year Software Development student in Scotland, passionate about building innovative software solutions and pushing the boundaries of technology
+            <div class="hero-badge"><span class="status-dot"></span> Available for internships &amp; graduate roles</div>
+            <h1 class="glitch" id="glitchName" data-text="Callum Challinor">Callum Challinor</h1>
+            <p class="hero-description" id="heroTagline">
+                Final-year BSc (Hons) Software Development student at the University of Stirling, building distributed systems, compilers, scrapers and full-stack apps, from the socket up.
             </p>
             <div class="cta-buttons">
-                <button onclick="showCV()" class="btn btn-primary">View CV</button>
-                <a href="#coursework" class="btn btn-secondary">View Coursework</a>
+                <button onclick="showCV()" class="btn btn-primary"><span><span aria-hidden="true">📄</span> View CV</span></button>
+                <a href="#terminal" class="btn btn-secondary"><span><span aria-hidden="true">&gt;_</span> Open Terminal</span></a>
+                <a href="https://github.com/Doggo457" target="_blank" rel="noopener" class="btn btn-ghost"><span><span aria-hidden="true">⌥</span> GitHub</span></a>
             </div>
+        </div>
+        <a href="#terminal" class="scroll-hint">scroll to explore<br>▾</a>
+    </section>
+
+    <!-- TERMINAL -->
+    <section id="terminal" class="fade-in">
+        <h2 class="section-title"><span class="tag">~/</span>terminal</h2>
+        <p class="section-sub">// an actual playable shell. type a command and hit enter</p>
+        <div class="terminal-wrap">
+            <div class="terminal">
+                <div class="terminal-bar">
+                    <span class="terminal-title">callum@portfolio: ~</span>
+                    <span class="term-controls" aria-hidden="true">
+                        <span class="term-btn">&#8211;</span>
+                        <span class="term-btn">&#9633;</span>
+                        <span class="term-btn close">&#10005;</span>
+                    </span>
+                </div>
+                <div class="terminal-body" id="termBody" onclick="focusTerm()">
+                    <div id="termOutput"></div>
+                    <div class="t-input-line">
+                        <span class="t-prompt">callum@portfolio</span><span class="t-path">:~$</span>
+                        <input class="t-input" id="termInput" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="terminal input">
+                    </div>
+                </div>
+            </div>
+            <p class="terminal-hint">try <b>help</b>, <b>projects</b>, <b>play</b>, <b>theme matrix</b> &middot; <b>Tab</b> autocompletes &middot; <b>Ctrl/Cmd + K</b> opens the palette</p>
         </div>
     </section>
 
+    <!-- ABOUT -->
     <section id="about" class="fade-in">
-        <h2 class="section-title">About Me</h2>
+        <h2 class="section-title"><span class="tag">01.</span> About Me</h2>
+        <p class="section-sub">// whoami --verbose</p>
         <div class="about-content">
-            <div class="about-image">
-                <div class="image-container">
-                    <div></div>
-                </div>
+            <div class="about-card">
+                <div class="about-avatar"><img src="https://avatars.githubusercontent.com/u/199126131?v=4" alt="Callum Challinor" loading="lazy"></div>
+                <div class="row"><span class="k">name</span><span class="v">Callum Challinor</span></div>
+                <div class="row"><span class="k">role</span><span class="v">Software Dev Student</span></div>
+                <div class="row"><span class="k">year</span><span class="v">4 (Final / Honours)</span></div>
+                <div class="row"><span class="k">uni</span><span class="v">Stirling</span></div>
+                <div class="row"><span class="k">location</span><span class="v">Falkirk, Scotland</span></div>
+                <div class="row"><span class="k">status</span><span class="v" style="color:#2ecc71">hireable</span></div>
             </div>
             <div class="about-text">
-                <h3>Building Tomorrow's Technology Today</h3>
-                <p>
-                    I'm a dedicated third-year Software Development student pursuing my Bachelor's degree in Scotland. 
-                    With a strong foundation in multiple programming languages and a genuine passion for technology, 
-                    I spend my free time developing software projects and building custom computers.
-                </p>
-                <p>
-                    My expertise spans across Java, Python, C#, and C++, allowing me to tackle diverse challenges 
-                    from system-level programming to high-level application development. I believe in writing clean, 
-                    efficient code that not only works but is also maintainable and scalable.
-                </p>
-                <div class="stats">
-                    <div class="stat">
-                        <div class="stat-value">3rd</div>
-                        <div class="stat-label">Year Student</div>
-                    </div>
-                    <div class="stat">
-                        <div class="stat-value">4+</div>
-                        <div class="stat-label">Languages</div>
-                    </div>
-                    <div class="stat">
-                        <div class="stat-value">100%</div>
-                        <div class="stat-label">Passion</div>
-                    </div>
-                </div>
+                <h3>Building things that actually run.</h3>
+                <p>I'm a final-year BSc (Hons) Software Development student at the University of Stirling, based in Falkirk. I came up through Forth Valley College on an HND (Graded Unit B) before articulating into the honours years, and I'm now in Year 4, the final stretch before graduating in 2027. I'm strongest in Java and Python, comfortable in C++ and C#, and I pick up whatever the problem in front of me needs.</p>
+                <p>My GitHub is a working logbook: a distributed mutual-exclusion system passing tokens between a controller and three nodes over TCP sockets, an extension to the Triangle language compiler for my CSCU9A5 module, a machine-learning classification project on forest-fire data, Dockerised databases, ethical-hacking coursework, multi-site web scrapers on the Apify platform, and a fair few Java games for when I want to enjoy myself.</p>
+                <p>I'm looking for an internship or a graduate role where I can keep shipping and keep learning from people better than me. Honest about what I know, fast at picking up what I don't, and genuinely good company on a team.</p>
             </div>
+        </div>
+        <div class="stats" id="stats">
+            <div class="stat"><div class="stat-value" data-target="4" data-suffix="th">0</div><div class="stat-label">Year (Final / Honours)</div></div>
+            <div class="stat"><div class="stat-value" data-target="29" data-suffix="+">0</div><div class="stat-label">Public GitHub Repos</div></div>
+            <div class="stat"><div class="stat-value" data-target="6" data-suffix="+">0</div><div class="stat-label">Languages Coded In</div></div>
+            <div class="stat"><div class="stat-value" data-target="2027" data-suffix="" data-raw="true">0</div><div class="stat-label">Expected Graduation</div></div>
         </div>
     </section>
 
+    <!-- SKILLS -->
     <section id="skills" class="fade-in">
-        <h2 class="section-title">Technical Skills</h2>
-        <div class="skills-grid">
-            <div class="skill-card">
-                <div class="skill-icon">{ }</div>
-                <h3 class="skill-name">Java</h3>
-                <p>Object-oriented programming, Spring Framework, Android development</p>
-                <div class="skill-level">
-                    <div class="skill-progress" style="width: 90%;"></div>
-                </div>
-            </div>
-            <div class="skill-card">
-                <div class="skill-icon">def</div>
-                <h3 class="skill-name">Python</h3>
-                <p>Data structures, algorithms, machine learning, automation scripts</p>
-                <div class="skill-level">
-                    <div class="skill-progress" style="width: 85%;"></div>
-                </div>
-            </div>
-            <div class="skill-card">
-                <div class="skill-icon">++</div>
-                <h3 class="skill-name">C++</h3>
-                <p>System programming, performance optimization, game development</p>
-                <div class="skill-level">
-                    <div class="skill-progress" style="width: 80%;"></div>
-                </div>
-            </div>
-            <div class="skill-card">
-                <div class="skill-icon">#</div>
-                <h3 class="skill-name">C#</h3>
-                <p>.NET development, Unity game engine, Windows applications</p>
-                <div class="skill-level">
-                    <div class="skill-progress" style="width: 75%;"></div>
-                </div>
-            </div>
-            <div class="skill-card">
-                <div class="skill-icon">HW</div>
-                <h3 class="skill-name">Hardware</h3>
-                <p>PC building, troubleshooting, optimization, custom configurations</p>
-                <div class="skill-level">
-                    <div class="skill-progress" style="width: 95%;"></div>
-                </div>
-            </div>
-            <div class="skill-card">
-                <div class="skill-icon">&lt;/&gt;</div>
-                <h3 class="skill-name">Problem Solving</h3>
-                <p>Algorithms, data structures, system design, debugging</p>
-                <div class="skill-level">
-                    <div class="skill-progress" style="width: 88%;"></div>
-                </div>
-            </div>
+        <h2 class="section-title"><span class="tag">02.</span> Technical Skills</h2>
+        <p class="section-sub">// cat skills.txt</p>
+        <div class="skills-grid" id="skillsGrid"></div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="fade-in">
+        <h2 class="section-title"><span class="tag">03.</span> Projects</h2>
+        <p class="section-sub">// real repos, real code · github.com/Doggo457</p>
+        <div class="filter-bar" id="filterBar"></div>
+        <div class="projects-container" id="projectsContainer"></div>
+
+        <div class="live-head"><span class="live-pulse"></span> live from GitHub</div>
+        <p class="section-sub" style="margin-bottom:0">// fetched in real time from the GitHub API</p>
+        <div id="nowBuilding" class="now-building"></div>
+        <div id="langBreakdown" class="lang-breakdown"></div>
+        <div class="repo-grid" id="repoGrid">
+            <div class="repo-loading">$ git fetch origin --all <span class="caret">█</span></div>
         </div>
     </section>
 
+    <!-- COURSEWORK -->
     <section id="coursework" class="fade-in">
-        <h2 class="section-title">Key Coursework</h2>
-        <div class="projects-container">
-            <div class="project-card">
-                <div class="project-header">
-                    <h3 class="project-title">Data Structures & Algorithms</h3>
-                    <div class="project-tech">
-                        <span class="tech-tag">Year 2</span>
-                        <span class="tech-tag">Java</span>
-                        <span class="tech-tag">Core</span>
-                    </div>
-                </div>
-                <div class="project-body">
-                    <p class="project-description">
-                        Comprehensive study of fundamental data structures including trees, graphs, and hash tables. 
-                        Implementation of sorting algorithms, search techniques, and complexity analysis for optimal 
-                        performance in software systems.
-                    </p>
-                </div>
-            </div>
-            <div class="project-card">
-                <div class="project-header">
-                    <h3 class="project-title">Software Engineering I & II</h3>
-                    <div class="project-tech">
-                        <span class="tech-tag">Year 3</span>
-                        <span class="tech-tag">Agile</span>
-                        <span class="tech-tag">Core</span>
-                    </div>
-                </div>
-                <div class="project-body">
-                    <p class="project-description">
-                        Real-world software design and development practices including team-based projects, 
-                        version control, testing methodologies, and agile development. Focus on building 
-                        production-ready applications with industry standards.
-                    </p>
-                </div>
-            </div>
-            <div class="project-card">
-                <div class="project-header">
-                    <h3 class="project-title">Computer Security & Networks</h3>
-                    <div class="project-tech">
-                        <span class="tech-tag">Year 3</span>
-                        <span class="tech-tag">Security</span>
-                        <span class="tech-tag">Core</span>
-                    </div>
-                </div>
-                <div class="project-body">
-                    <p class="project-description">
-                        Cryptography, network protocols, and cybersecurity fundamentals. Practical experience 
-                        with penetration testing, secure coding practices, and understanding of modern security 
-                        threats and countermeasures.
-                    </p>
-                </div>
-            </div>
-            <div class="project-card">
-                <div class="project-header">
-                    <h3 class="project-title">Database Principles & Applications</h3>
-                    <div class="project-tech">
-                        <span class="tech-tag">Year 2</span>
-                        <span class="tech-tag">SQL</span>
-                        <span class="tech-tag">Core</span>
-                    </div>
-                </div>
-                <div class="project-body">
-                    <p class="project-description">
-                        Design and implementation of relational databases, SQL programming, normalization, 
-                        and transaction management. Practical work with real-world database systems and 
-                        performance optimization techniques.
-                    </p>
-                </div>
-            </div>
-            <div class="project-card">
-                <div class="project-header">
-                    <h3 class="project-title">Mobile App Development</h3>
-                    <div class="project-tech">
-                        <span class="tech-tag">Year 4</span>
-                        <span class="tech-tag">Android/iOS</span>
-                        <span class="tech-tag">Optional</span>
-                    </div>
-                </div>
-                <div class="project-body">
-                    <p class="project-description">
-                        Cross-platform mobile application development using modern frameworks. 
-                        User interface design, device APIs, data persistence, and deployment to 
-                        app stores. Currently developing skills in React Native and Flutter.
-                    </p>
-                </div>
-            </div>
-            <div class="project-card">
-                <div class="project-header">
-                    <h3 class="project-title">Web Services</h3>
-                    <div class="project-tech">
-                        <span class="tech-tag">Year 4</span>
-                        <span class="tech-tag">Full Stack</span>
-                        <span class="tech-tag">Optional</span>
-                    </div>
-                </div>
-                <div class="project-body">
-                    <p class="project-description">
-                        RESTful API design, microservices architecture, and cloud deployment. Working with 
-                        modern web technologies including Node.js, Express, and cloud platforms like AWS 
-                        and Azure.
-                    </p>
-                </div>
-            </div>
-        </div>
+        <h2 class="section-title"><span class="tag">04.</span> Key Coursework</h2>
+        <p class="section-sub">// honours-level modules @ University of Stirling</p>
+        <div class="coursework-grid" id="courseworkGrid"></div>
     </section>
 
+    <!-- CONTACT -->
     <section id="contact" class="fade-in">
-        <h2 class="section-title">Get In Touch</h2>
+        <h2 class="section-title"><span class="tag">05.</span> Get In Touch</h2>
+        <p class="section-sub">// ./contact --all</p>
         <div class="contact-content">
-            <p style="font-size: 1.2rem; margin-bottom: 2rem;">
-                I'm actively seeking opportunities that will complement my education and allow me to 
-                contribute to innovative projects. Let's build something amazing together!
+            <p style="font-size:1.1rem; color:var(--muted); margin-bottom:0.5rem;">
+                I'm actively seeking an internship or graduate role. If you're building something interesting, let's talk, the connection's open.
             </p>
-            <div class="contact-info">
+            <div class="contact-grid">
                 <div class="contact-item">
-                    Email: <a href="mailto:callumchallinor456@gmail.com">callumchallinor456@gmail.com</a>
+                    <div class="ci-icon" aria-hidden="true">✉️</div>
+                    <div><div class="ci-label">email</div><a href="mailto:callumchallinor456@gmail.com">callumchallinor456@gmail.com</a></div>
                 </div>
                 <div class="contact-item">
-                    LinkedIn: <a href="https://www.linkedin.com/in/callum-challinor-92b51030b/" target="_blank">Callum Challinor</a>
+                    <div class="ci-icon" aria-hidden="true">📱</div>
+                    <div><div class="ci-label">phone</div><a href="tel:+447932744970">+44 7932 744970</a></div>
                 </div>
                 <div class="contact-item">
-                    GitHub: <a href="https://github.com/Doggo457" target="_blank">Doggo457</a>
+                    <div class="ci-icon" aria-hidden="true">💼</div>
+                    <div><div class="ci-label">linkedin</div><a href="https://www.linkedin.com/in/callum-challinor-92b51030b/" target="_blank" rel="noopener">Callum Challinor</a></div>
                 </div>
                 <div class="contact-item">
-                    Location: Falkirk, Scotland
+                    <div class="ci-icon" aria-hidden="true">⌨️</div>
+                    <div><div class="ci-label">github</div><a href="https://github.com/Doggo457" target="_blank" rel="noopener">Doggo457</a></div>
+                </div>
+                <div class="contact-item">
+                    <div class="ci-icon" aria-hidden="true">📍</div>
+                    <div><div class="ci-label">location</div><span class="ci-val">Falkirk, Scotland</span></div>
+                </div>
+                <div class="contact-item">
+                    <div class="ci-icon" aria-hidden="true">🟢</div>
+                    <div><div class="ci-label">status</div><span class="ci-val" style="color:#2ecc71">Open to opportunities</span></div>
                 </div>
             </div>
-            <div class="cta-buttons" style="margin-top: 2rem;">
-                <button onclick="showCV()" class="btn btn-primary">View CV</button>
-                <a href="mailto:callumchallinor456@gmail.com" class="btn btn-secondary">Send Email</a>
+            <div class="cta-buttons" style="margin-top:1rem;">
+                <button onclick="showCV()" class="btn btn-primary"><span><span aria-hidden="true">📄</span> View / Download CV</span></button>
+                <a href="mailto:callumchallinor456@gmail.com" class="btn btn-secondary"><span><span aria-hidden="true">✉️</span> Send Email</span></a>
             </div>
         </div>
     </section>
 
     <footer>
-        <p>© 2025 Callum Challinor. Built with passion and clean code.</p>
+        <p id="footerText">© 2026 Callum Challinor · built with neon, particles &amp; one big HTML file <span class="heart">♥</span></p>
+        <p style="margin-top:0.5rem; opacity:0.6;">psst, open the console, or try the Konami code ↑↑↓↓←→←→BA</p>
     </footer>
 
-    <!-- CV Modal -->
-    <div id="cvModal" class="cv-modal">
+    <!-- CV MODAL -->
+    <!-- CRT scanline overlay -->
+    <div id="crt" aria-hidden="true"></div>
+
+    <!-- Command palette (Ctrl/Cmd + K) -->
+    <div id="palette" class="palette-modal" role="dialog" aria-modal="true" aria-label="Command palette">
+        <div class="palette-box">
+            <input id="paletteInput" type="text" placeholder="Type a command... (try 'cv', 'projects', 'theme', 'play')" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Command palette search">
+            <div class="palette-list" id="paletteList"></div>
+        </div>
+    </div>
+
+    <!-- Snake mini-game -->
+    <div id="gameOverlay" class="game-overlay" role="dialog" aria-modal="true" aria-label="Snake game">
+        <div class="game-panel">
+            <h3>SNAKE</h3>
+            <div class="g-sub">arrow keys / WASD to move &middot; Esc to quit</div>
+            <canvas id="gameCanvas" width="400" height="400"></canvas>
+            <div class="game-hud"><span>score: <span class="hl" id="gameScore">0</span></span><span>best: <span class="hl" id="gameBest">0</span></span></div>
+            <div class="game-msg" id="gameMsg"></div>
+        </div>
+    </div>
+
+    <!-- PROJECT CASE-STUDY MODAL -->
+    <div id="projectModal" class="cv-modal" role="dialog" aria-modal="true" aria-labelledby="projTitle">
         <div class="cv-content">
-            <button class="cv-close" onclick="hideCV()">&times;</button>
+            <button class="cv-close" onclick="hideProject()" aria-label="Close case study">&times;</button>
             <div class="cv-header">
-                <h2>CALLUM CHALLINOR</h2>
-                <p>Software Development Student</p>
+                <h2 id="projTitle"></h2>
+                <p id="projTech"></p>
             </div>
-            
-            <div class="cv-section">
-                <h3>Contact Information</h3>
-                <p>Falkirk, Scotland | callumchallinor456@gmail.com</p>
-                <p>
-                    <a href="https://www.linkedin.com/in/callum-challinor-92b51030b/" target="_blank" style="color: var(--primary);">LinkedIn</a> | 
-                    <a href="https://github.com/Doggo457" target="_blank" style="color: var(--primary);">GitHub</a>
-                </p>
+            <div id="projBody"></div>
+            <div class="cv-actions">
+                <a id="projGh" class="cv-download" href="#" target="_blank" rel="noopener">View on GitHub</a>
+            </div>
+        </div>
+    </div>
+
+    <div id="cvModal" class="cv-modal" role="dialog" aria-modal="true" aria-labelledby="cvTitle">
+        <div class="cv-content">
+            <button class="cv-close" onclick="hideCV()" aria-label="Close CV">&times;</button>
+            <div class="cv-header">
+                <h2 id="cvTitle">CALLUM CHALLINOR</h2>
+                <p>Software Developer · Final-Year BSc (Hons) Software Development</p>
+                <div class="cv-contact">
+                    Falkirk, Scotland · +44 7932 744970 · callumchallinor456@gmail.com<br>
+                    <a href="https://www.linkedin.com/in/callum-challinor-92b51030b/" target="_blank" rel="noopener" style="color:var(--primary)">LinkedIn</a> ·
+                    <a href="https://github.com/Doggo457" target="_blank" rel="noopener" style="color:var(--primary)">GitHub</a>
+                </div>
             </div>
 
             <div class="cv-section">
                 <h3>Professional Summary</h3>
-                <p>Third-year Software Development student at Stirling University with strong proficiency in Java, Python, C++, and C#. Passionate about creating innovative solutions and building robust software systems. Actively seeking part-time or internship opportunities to apply academic knowledge to real-world challenges while completing my degree.</p>
+                <p>Final-year (Year 4) BSc (Hons) Software Development student at the University of Stirling, on track to graduate in 2027 after completing my HND at Forth Valley College (Graded Unit Grade B). Proficient in Java and Python and experienced in C++ and C#, with honours-level work spanning distributed systems, compiler construction, machine learning and full-stack development. Beyond coursework I ship real projects, from Dockerised web apps to Python and JavaScript scrapers on the Apify platform, and I build and tune my own PCs. Seeking an internship or graduate role to turn this practical, self-directed experience into production software.</p>
             </div>
 
             <div class="cv-section">
                 <h3>Education</h3>
-                <p><strong>BSc (Hons) Software Development</strong></p>
-                <p>University of Stirling, Scotland</p>
-                <p>September 2022 – Expected June 2026</p>
-                <p><em>Currently in Year 3 of 4</em></p>
+                <p class="cv-job-title">BSc (Hons) Software Development, University of Stirling, Scotland</p>
+                <p class="cv-job-meta">January 2025 to 2027 (expected) · Years 3-4 (Honours) · Currently Year 4 (final year)</p>
+                <p>Honours coursework: Distributed Systems; Languages &amp; Compilers (CSCU9A5); Machine Learning; Computer Security &amp; Ethical Hacking; Databases; Software Engineering.</p>
+                <p class="cv-job-title">HND Software Development, Forth Valley College, Scotland</p>
+                <p class="cv-job-meta">2022 to 2024 · Years 1-2 · Graded Unit: Grade B</p>
+                <p>Articulated directly into Year 3 of the BSc (Hons) at the University of Stirling.</p>
             </div>
 
             <div class="cv-section">
                 <h3>Technical Skills</h3>
-                <p><strong>Programming Languages:</strong></p>
                 <ul>
-                    <li><strong>Proficient:</strong> Java, Python</li>
-                    <li><strong>Experienced:</strong> C++, C#</li>
-                    <li><strong>Familiar:</strong> SQL, JavaScript, HTML/CSS</li>
-                </ul>
-                <p><strong>Technologies & Tools:</strong></p>
-                <ul>
-                    <li>Version Control: Git/GitHub</li>
-                    <li>Databases: SQL, Database Design</li>
-                    <li>Development: Object-Oriented Programming, Agile Methodologies</li>
-                    <li>Frameworks: Spring (Java), .NET (C#)</li>
-                    <li>Operating Systems: Windows, Linux</li>
+                    <li class="bullet"><strong>Proficient:</strong> Java, Python</li>
+                    <li class="bullet"><strong>Experienced:</strong> C++, C#</li>
+                    <li class="bullet"><strong>Familiar:</strong> SQL, JavaScript, HTML/CSS, SQF</li>
+                    <li class="bullet"><strong>Tools &amp; Tech:</strong> Git/GitHub, Docker, Spring, .NET, Linux, Apify, Gradle, Sockets/TCP networking, Agile, PC building/hardware</li>
                 </ul>
             </div>
 
             <div class="cv-section">
                 <h3>Projects</h3>
-                <p><strong>Cationary</strong> | Java-based Application</p>
+                <p class="cv-job-title">Distributed Mutual Exclusion System <span style="color:var(--muted);font-weight:400">| Java, TCP Sockets, Swing</span></p>
                 <ul>
-                    <li>Developed a comprehensive Java application demonstrating object-oriented programming principles</li>
-                    <li>Implemented clean code architecture and best practices</li>
-                    <li>Created documentation and maintained version control through Git</li>
+                    <li class="bullet">Built a token-ring mutual exclusion system in which a controller coordinates critical-section access across three nodes over raw TCP sockets</li>
+                    <li class="bullet">Designed components for connection handling, mutex logic, message buffering, logging and graceful shutdown to keep concurrency safe and observable</li>
+                    <li class="bullet">Visualised the running system through a four-panel GUI (one controller and three nodes)</li>
                 </ul>
-                <p><strong>Personal Software Projects</strong></p>
+                <p class="cv-job-title">Triangle Language Compiler (CSCU9A5) <span style="color:var(--muted);font-weight:400">| Java, Gradle, picocli, TAM</span></p>
                 <ul>
-                    <li>Actively develop software solutions in spare time to explore new technologies</li>
-                    <li>Build and optimize custom PC configurations for various use cases</li>
-                    <li>Contribute to personal repository of scripts and utilities for automation</li>
+                    <li class="bullet">Extended an educational Triangle-to-TAM compiler with new language features, including a loop-while-do control structure, curly-bracket blocks and a "double" (**) operator</li>
+                    <li class="bullet">Added a constant-folding optimisation pass and an AST statistics visitor that walks the syntax tree to report node counts</li>
+                    <li class="bullet">Built a professional picocli command-line interface exposing output, AST visualisation, folding and statistics options</li>
+                </ul>
+                <p class="cv-job-title">Cationary (CatDictionary) <span style="color:var(--muted);font-weight:400">| Java, SQL, Docker</span></p>
+                <ul>
+                    <li class="bullet">Developed a full-stack Java Swing cat-breed dictionary application backed by a SQL database, deployed via a separate Dockerised database container</li>
+                    <li class="bullet">Engineered a layered architecture: DAO data-access layer, service layer with interfaces/implementations, factory pattern, authentication/login, a quiz feature and admin tools</li>
+                    <li class="bullet">Authored full software-engineering documentation: functional/non-functional requirements, inception document, project plan and testing logs</li>
+                </ul>
+                <p class="cv-job-title">Apify Job Aggregation Scraper <span style="color:var(--muted);font-weight:400">| Python, Apify, Docker</span></p>
+                <ul>
+                    <li class="bullet">Built a Python Apify actor that aggregates job listings from 14+ boards across the UK, US and EU (Reed, Totaljobs, CV-Library, Indeed, Adzuna, GOV.UK and more) into one deduplicated dataset</li>
+                    <li class="bullet">Implemented salary parsing with currency detection (GBP/USD/EUR), cross-board deduplication and filtering by job type, location and minimum salary</li>
+                    <li class="bullet">Containerised the actor with Docker for serverless deployment on the Apify platform</li>
+                </ul>
+                <p class="cv-job-title">Forest Fires Classification (Machine Learning) <span style="color:var(--muted);font-weight:400">| Python</span></p>
+                <ul>
+                    <li class="bullet">Completed a supervised ML classification assignment on the forest fires dataset, modelling fire occurrence from environmental features</li>
+                    <li class="bullet">Produced an academic research poster communicating the data preparation, modelling approach and results to a non-specialist audience</li>
                 </ul>
             </div>
 
             <div class="cv-section">
                 <h3>Key Strengths</h3>
                 <ul>
-                    <li><strong>Problem Solving:</strong> Strong analytical skills with ability to break down complex problems</li>
-                    <li><strong>Self-Directed Learning:</strong> Continuously explore new programming paradigms and technologies</li>
-                    <li><strong>Team Collaboration:</strong> Experience working on group projects using version control</li>
-                    <li><strong>Hardware Expertise:</strong> Deep understanding of computer architecture through PC building</li>
-                    <li><strong>Adaptability:</strong> Comfortable working across multiple programming languages</li>
+                    <li class="bullet">Self-directed builder who ships real, working projects (Dockerised apps, Apify scrapers, automation bots) well beyond coursework</li>
+                    <li class="bullet">Strong fundamentals across concurrency, networking, compilers and data, applied in honours-level Java projects</li>
+                    <li class="bullet">Polyglot and adaptable, comfortable across Java, Python, C++, C#, JavaScript and SQF</li>
+                    <li class="bullet">Practical DevOps awareness through Docker, Linux and Git/GitHub</li>
+                    <li class="bullet">Clear technical communicator who documents requirements, testing and design</li>
                 </ul>
             </div>
 
             <div class="cv-section">
                 <h3>Availability</h3>
                 <ul>
-                    <li>Part-time during term time (up to 20 hours/week)</li>
-                    <li>Full-time during university holidays</li>
-                    <li>Flexible schedule for remote work opportunities</li>
-                    <li>Available for summer internships 2025</li>
+                    <li class="bullet">Seeking an internship and graduate roles for 2027</li>
+                    <li class="bullet">Part-time during term time (up to 20 hours/week)</li>
+                    <li class="bullet">Full-time during university holidays</li>
+                    <li class="bullet">Remote-friendly and flexible, based in Falkirk, Scotland</li>
                 </ul>
             </div>
 
             <div class="cv-actions">
-                <button onclick="downloadPDF()" class="cv-download">Download as PDF</button>
-                <button onclick="downloadCV()" class="cv-download">Download as TXT</button>
-                <button onclick="printCV()" class="cv-download">Print CV</button>
+                <button onclick="downloadPDF()" class="cv-download"><span aria-hidden="true">⬇</span> Download PDF</button>
+                <button onclick="downloadCV()" class="cv-download"><span aria-hidden="true">⬇</span> Download TXT</button>
+                <button onclick="printCV()" class="cv-download"><span aria-hidden="true">🖨</span> Print</button>
             </div>
         </div>
     </div>
 
+    <canvas id="matrix-canvas" style="display:none"></canvas>
+    <div id="glorp-overlay" onclick="this.classList.remove('show')">
+        <div>
+            <div class="glorp-text" data-text="GLORPING">GLORPING</div>
+            <small>you found the easter egg. (click anywhere to dismiss)</small>
+        </div>
+    </div>
+
     <script>
-        // Particle animation
-        const canvas = document.getElementById('particles-canvas');
-        const ctx = canvas.getContext('2d');
-        
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-        
-        const particles = [];
-        const particleCount = 100;
-        
-        class Particle {
-            constructor() {
-                this.x = Math.random() * canvas.width;
-                this.y = Math.random() * canvas.height;
-                this.vx = (Math.random() - 0.5) * 0.5;
-                this.vy = (Math.random() - 0.5) * 0.5;
-                this.radius = Math.random() * 2 + 1;
-                this.opacity = Math.random() * 0.5 + 0.2;
-            }
-            
-            update() {
-                this.x += this.vx;
-                this.y += this.vy;
-                
-                if (this.x < 0 || this.x > canvas.width) this.vx = -this.vx;
-                if (this.y < 0 || this.y > canvas.height) this.vy = -this.vy;
-            }
-            
-            draw() {
-                ctx.beginPath();
-                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-                ctx.fillStyle = `rgba(0, 255, 204, ${this.opacity})`;
-                ctx.fill();
+    /* ============================ DATA ============================ */
+    const FEATURED_PROJECTS = [
+        {
+            title: "Distributed Mutual Exclusion System", cat: "Systems", langs: ["Java","Sockets","Swing"],
+            desc: "A token-ring distributed-systems build: one controller and three nodes coordinate access to a shared resource by passing a token over raw TCP sockets, visualised live across a four-panel GUI.",
+            highlights: [
+                "Token-ring mutual exclusion across a controller and three independent nodes",
+                "Inter-process communication over raw TCP sockets, no framework",
+                "Real-time four-panel GUI shows who currently holds the token"
+            ],
+            details: {
+                problem: "Multiple processes need exclusive turns at a shared resource with no central lock and no race conditions. Classic distributed-systems territory.",
+                approach: "I built a token ring: one controller process and three node processes, each in its own panel, connected over raw TCP sockets. Whoever holds the single token may enter the critical section, and the token is passed around the ring so access is always mutually exclusive.",
+                learned: "Socket programming, designing a small message protocol, and reasoning about concurrency, ordering and shutdown when there is no shared memory to fall back on.",
+                challenges: "Buffering messages between nodes, handling nodes joining and leaving cleanly, and guaranteeing exactly one token exists at all times so two nodes can never enter the critical section together."
+            },
+            url: "https://github.com/Doggo457/Distributed-Mutual-Exclusion-system", featured: true
+        },
+        {
+            title: "Triangle Language Compiler", cat: "Systems", langs: ["Java","Gradle","picocli"],
+            desc: "Compiler coursework for Stirling's CSCU9A5: extending the Triangle-to-TAM toolchain with new language features, an optimisation pass and a proper CLI.",
+            highlights: [
+                "Added loop-while-do, curly-bracket blocks and a 'double' (**) operator",
+                "Constant-folding pass + an AST statistics visitor over the syntax tree",
+                "Professional picocli CLI for output, AST viewing, folding & stats"
+            ],
+            details: {
+                problem: "Take an educational Triangle-to-TAM compiler and extend the language itself with new syntax and an optimisation, then expose it all through a real command-line interface.",
+                approach: "I worked across the compiler pipeline (lexer, parser and AST) to add a loop-while-do construct, curly-bracket blocks and a 'double' (**) operator implemented as syntactic sugar. I added a constant-folding pass and an AST-statistics visitor, then wrapped everything in a picocli CLI.",
+                learned: "How a compiler fits together end to end, the visitor pattern over an AST, and how syntactic sugar and optimisation passes are implemented without breaking the existing grammar.",
+                challenges: "Changing the grammar and parser without regressing existing programs, and writing constant folding so it only rewrites expressions that are provably safe to fold."
+            },
+            url: "https://github.com/Doggo457/a5-triangle-toolsforked", featured: true
+        },
+        {
+            title: "Cationary (CatDictionary)", cat: "Full-Stack", langs: ["Java","SQL","Docker"],
+            desc: "Flagship full-stack Java Swing cat-breed dictionary backed by a SQL database and a separate Dockerised container, with a properly layered architecture and full SE documentation.",
+            highlights: [
+                "DAO + service layer, factory pattern, login/auth, quiz feature & admin tools",
+                "SQL schema with a Dockerised database for reproducible setup",
+                "Full docs: requirements, inception, project plan & test logs"
+            ],
+            details: {
+                problem: "Build a full desktop application end to end, with UI, business logic, users and a real database, to proper software-engineering standards rather than a single throwaway script.",
+                approach: "A Java Swing cat-breed dictionary with a layered architecture: a DAO data-access layer over a SQL database, a service layer with interfaces and implementations, a factory pattern for panels and services, user login and authentication, an interactive quiz, and admin tools. The database ships as its own Docker container for reproducible setup.",
+                learned: "Layered architecture and separation of concerns, the DAO and factory patterns, wiring a Java front end to a SQL backend, containerisation with Docker, and producing full SE documentation (requirements, inception, project plan, test logs).",
+                challenges: "Designing the schema and keeping the UI in sync with database state, and structuring the code so the data, service and UI layers stayed decoupled as the app grew."
+            },
+            url: "https://github.com/Doggo457/Cationary", featured: true
+        },
+        {
+            title: "Multi-Site Job Scraper (Apify)", cat: "Automation", langs: ["Python","Apify","Docker"],
+            desc: "A Python Apify actor that aggregates job listings from 14+ boards across the UK, US and EU into one clean, deduplicated dataset.",
+            highlights: [
+                "Scrapes Reed, Totaljobs, CV-Library, Indeed, Adzuna, GOV.UK & more",
+                "Salary parsing with currency detection + cross-board deduplication",
+                "Containerised with Docker for serverless runs on Apify"
+            ],
+            details: {
+                problem: "Job hunting across a dozen different sites is tedious and the data never lines up. I wanted one clean, deduplicated feed.",
+                approach: "A Python Apify actor that scrapes 14+ boards across the UK, US and EU (Reed, Totaljobs, CV-Library, Indeed, Adzuna, GOV.UK and more), normalises every result, parses salaries with currency detection, and removes duplicates posted across multiple boards. It is containerised with Docker for serverless runs on Apify.",
+                learned: "Writing resilient scrapers against many different page structures and APIs, data normalisation and deduplication, and packaging a tool for serverless cloud deployment.",
+                challenges: "Every board exposes data differently, so each needed its own parser, plus reliable salary parsing across currencies and deduplicating the same job seen on several sites."
+            },
+            url: "https://github.com/Doggo457/apify-jobwebsite-scraper", featured: true
+        },
+        {
+            title: "Forest Fires Classification", cat: "Data & ML", langs: ["Python","ML"],
+            desc: "A machine-learning classification project on the forest-fires dataset, modelling fire occurrence from environmental and meteorological features.",
+            highlights: [
+                "Supervised classification over the well-known forest fires dataset",
+                "Full workflow: feature exploration → modelling → evaluation",
+                "Delivered as a research poster for a non-specialist audience"
+            ],
+            details: {
+                problem: "Can you predict whether a forest fire will occur from environmental and meteorological readings? Framed as a supervised classification problem.",
+                approach: "I took the well-known forest-fires dataset through the full ML workflow: exploring features, preparing the data, training and evaluating classification models, then communicating the result as a research poster.",
+                learned: "The practical machine-learning workflow end to end, model evaluation, and how to explain a technical result clearly to a non-specialist audience.",
+                challenges: "Working with noisy, imbalanced real-world data and choosing features and metrics that actually reflect performance rather than just raw accuracy."
+            },
+            url: "https://github.com/Doggo457/forestfires_classification_powerpoint", featured: true
+        },
+        {
+            title: "Substack Scraper (Apify)", cat: "Automation", langs: ["JavaScript","Crawlee","Cheerio","Apify"],
+            desc: "A browser-free Substack scraper built as an Apify actor on Crawlee's CheerioCrawler, pulling publications, posts, authors and comments via Substack's JSON API.",
+            highlights: [
+                "Migration-safe state persistence, dedupe & archive pagination",
+                "Supports multiple Apify pricing models (pay-per-event / per-result)",
+                "No headless browser, with fast JSON-API extraction, packaged with Docker"
+            ],
+            details: {
+                problem: "Scrape Substack thoroughly (publications, posts, authors, comments) without the cost and fragility of driving a real browser.",
+                approach: "A browser-free Apify actor built on Crawlee's CheerioCrawler that reads Substack's public JSON API. It classifies URLs, paginates the archive, deduplicates, and persists crawl state via Actor.useState so a restart never produces duplicate or excess records. It supports both pay-per-event and per-result pricing and ships with Docker.",
+                learned: "Browser-free scraping against JSON APIs, designing migration-safe state, and how a commercial scraper is actually monetised and metered on a platform.",
+                challenges: "Archive pagination has tricky edge cases (a short page mid-archive is not the end), and making state survive platform migrations so charging and dedupe stay correct."
+            },
+            url: "https://github.com/Doggo457/apify-substack-scraper", featured: true
+        },
+        {
+            title: "Bluesky Automation Bot", cat: "Automation", langs: ["Python"],
+            desc: "A Python bot that automates a Bluesky account through the platform API, a tidy exercise in API integration and unattended scheduling.",
+            highlights: [
+                "Programmatic Bluesky account automation via API",
+                "Built for reliable, hands-off operation",
+                "Third-party API integration in Python"
+            ],
+            details: {
+                problem: "Automate a Bluesky account so routine posting and activity run without me.",
+                approach: "A Python bot that drives a Bluesky account through the platform API on a schedule, built to run unattended.",
+                learned: "Third-party API integration, authentication, and writing automation that fails gracefully when left alone.",
+                challenges: "Handling API rate limits and errors so the bot keeps running reliably without supervision."
+            },
+            url: "https://github.com/Doggo457/Bluesky-account-automation-bot", featured: false
+        },
+        {
+            title: "Sokoban Puzzle Game", cat: "Games", langs: ["Java"],
+            desc: "A clean Java implementation of the classic Sokoban box-pushing puzzle: grid logic, state management and win-condition checking.",
+            highlights: [
+                "Classic Sokoban mechanics in Java",
+                "Grid-based movement, box-pushing rules & level completion",
+                "Self-contained game showcasing core fundamentals"
+            ],
+            details: {
+                problem: "Implement the classic Sokoban box-pushing puzzle cleanly from scratch.",
+                approach: "A self-contained Java game handling grid-based movement, box-pushing rules, level state and win-condition detection.",
+                learned: "Game-loop and state management, and modelling rules on a 2D grid.",
+                challenges: "Getting the push and blocking rules and win detection exactly right on the grid."
+            },
+            url: "https://github.com/Doggo457/sokoban-game", featured: false
+        },
+        {
+            title: "MIDI Piano Autoplayer", cat: "Automation", langs: ["Python","MIDI"],
+            desc: "A Python tool that parses MIDI files and automates timed note input, a fun blend of file-format parsing and real-time input emulation.",
+            highlights: [
+                "Parses MIDI files for note + timing data",
+                "Automates timed keypress input to perform the sequence",
+                "File-format handling meets input automation"
+            ],
+            details: {
+                problem: "Play piano in a game automatically straight from a MIDI file.",
+                approach: "A Python tool that parses MIDI files for note and timing data, then emulates timed keypresses to perform the sequence in real time.",
+                learned: "Parsing a binary file format and driving accurately-timed input automation.",
+                challenges: "Keeping note timing accurate during playback so the performance stays in sync."
+            },
+            url: "https://github.com/Doggo457/JJS_Pianoautoplayer", featured: false
+        },
+        {
+            title: "Ethical Hacking Writeup", cat: "Systems", langs: ["Security"],
+            desc: "A computer-security coursework writeup documenting a hack performed against a target machine, with evidence of each step.",
+            highlights: [
+                "Hands-on penetration of a target with supporting proof",
+                "Computer security / ethical hacking coursework",
+                "Clear technical communication of a security exercise"
+            ],
+            details: {
+                problem: "Demonstrate, with evidence, a successful attack against a target machine for a computer-security module.",
+                approach: "A documented walkthrough of the hack performed against the target, with proof of each step, written up for assessment.",
+                learned: "Offensive-security fundamentals and, just as importantly, how to document a security exercise clearly and responsibly.",
+                challenges: "Communicating a technical security process clearly enough to be understood and verified by a non-specialist marker."
+            },
+            url: "https://github.com/Doggo457/Ethical-Hacking", featured: false
+        },
+        {
+            title: "Better Overthrow (Arma 3)", cat: "Game Modding", langs: ["SQF"],
+            desc: "Personal additions to the Arma 3 Overthrow mission framework, written in SQF: gameplay scripting against a complex existing codebase.",
+            highlights: [
+                "Custom SQF scripting for the Arma 3 Overthrow mod",
+                "Works within an established game-scripting engine API",
+                "Breadth into a niche domain-specific language"
+            ],
+            details: {
+                problem: "Extend the Arma 3 Overthrow mission framework with my own gameplay additions.",
+                approach: "Custom SQF scripting against Arma 3's engine API and the existing Overthrow codebase to add new behaviour.",
+                learned: "Reading and extending a large existing codebase, and a niche domain-specific scripting language.",
+                challenges: "Working within the constraints of an established framework and game engine without breaking existing behaviour."
+            },
+            url: "https://github.com/Doggo457/Better-Overthrow", featured: false
+        }
+    ];
+
+    const SKILLS = [
+        { icon: "{ }", name: "Java", pct: 100, desc: "OOP, Spring, Swing GUIs, sockets/concurrency, compilers, Gradle.", tags: ["Spring","Swing","Gradle"] },
+        { icon: "def", name: "Python", pct: 100, desc: "Automation, web scraping (Apify), machine learning, scripting.", tags: ["Apify","ML","Automation"] },
+        { icon: "C++", name: "C++", pct: 100, desc: "Systems-level programming, performance work, fundamentals.", tags: ["Systems"] },
+        { icon: "C#", name: "C#", pct: 100, desc: ".NET development and scripting.", tags: [".NET"] },
+        { icon: "DB", name: "Databases", pct: 100, desc: "SQL schema design, relational modelling, Dockerised DBs.", tags: ["SQL","Docker"] },
+        { icon: "</>", name: "Web & Tools", pct: 100, desc: "JavaScript, HTML/CSS, Git/GitHub, Linux, Agile, CI workflows.", tags: ["Git","Linux","Agile"] }
+    ];
+
+    const COURSEWORK = [
+        { n: "CSCU9A5", t: "Languages & Compilers", d: "Lexing, parsing, ASTs and code generation, extended the Triangle compiler." },
+        { n: "Systems", t: "Distributed Systems", d: "Concurrency, networking and coordination, built a token-ring mutex over sockets." },
+        { n: "Data", t: "Machine Learning", d: "Supervised learning, classification and model evaluation on real datasets." },
+        { n: "Security", t: "Computer Security & Ethical Hacking", d: "Cryptography, network security and hands-on penetration testing." },
+        { n: "Data", t: "Databases", d: "Relational design, SQL, normalisation and transaction management." },
+        { n: "Process", t: "Software Engineering", d: "Requirements, design, testing and Agile team development." }
+    ];
+
+    // Fallback repo data (used if the live GitHub fetch fails)
+    const REPO_FALLBACK = [
+        { name: "Better-Overthrow", description: "my personal additions to Overthrow", language: "SQF", stargazers_count: 1, pushed_at: "2026-06-13T08:02:50Z", html_url: "https://github.com/Doggo457/Better-Overthrow", fork: false },
+        { name: "apify-substack-scraper", description: "scrapes substack", language: "JavaScript", stargazers_count: 1, pushed_at: "2026-06-13T03:51:20Z", html_url: "https://github.com/Doggo457/apify-substack-scraper", fork: false },
+        { name: "apify-jobwebsite-scraper", description: "scrapes jobs from 14+ job boards for Apify", language: "Python", stargazers_count: 1, pushed_at: "2026-04-17T15:22:47Z", html_url: "https://github.com/Doggo457/apify-jobwebsite-scraper", fork: false },
+        { name: "Distributed-Mutual-Exclusion-system", description: "Controller + 3 nodes passing tokens over sockets", language: "Java", stargazers_count: 0, pushed_at: "2026-04-03T12:38:05Z", html_url: "https://github.com/Doggo457/Distributed-Mutual-Exclusion-system", fork: false },
+        { name: "Glorping", description: "The Glorping game", language: "Java", stargazers_count: 1, pushed_at: "2026-03-29T11:57:57Z", html_url: "https://github.com/Doggo457/Glorping", fork: false },
+        { name: "JJS_Pianoautoplayer", description: "autoplays the piano using midi files", language: "Python", stargazers_count: 1, pushed_at: "2026-03-06T11:50:12Z", html_url: "https://github.com/Doggo457/JJS_Pianoautoplayer", fork: false },
+        { name: "a5-triangle-toolsforked", description: "Compiler project for CSCU9A5", language: "Java", stargazers_count: 0, pushed_at: "2025-11-12T11:38:21Z", html_url: "https://github.com/Doggo457/a5-triangle-toolsforked", fork: true },
+        { name: "Cationary", description: "Full-stack CatDictionary: Java + SQL + Docker", language: "Java", stargazers_count: 0, pushed_at: "2025-10-01T12:59:08Z", html_url: "https://github.com/Doggo457/Cationary", fork: false },
+        { name: "sokoban-game", description: "just a fun little java game", language: "Java", stargazers_count: 0, pushed_at: "2025-10-01T13:31:15Z", html_url: "https://github.com/Doggo457/sokoban-game", fork: false }
+    ];
+
+    const LANG_COLORS = {
+        Java: "#b07219", Python: "#3572A5", JavaScript: "#f1e05a", "C#": "#178600", "C++": "#f34b7d",
+        HTML: "#e34c26", CSS: "#563d7c", SQF: "#3F3F3F", Shell: "#89e051", TypeScript: "#3178c6",
+        Dockerfile: "#384d54", SQL: "#e38c00", Markdown: "#083fa1"
+    };
+    function langColor(l){ return LANG_COLORS[l] || "var(--secondary)"; }
+
+    function timeAgo(dateStr){
+        if(!dateStr) return "";
+        const d = new Date(dateStr), now = new Date();
+        const s = Math.floor((now - d) / 1000);
+        const days = Math.floor(s / 86400);
+        if (days < 1) return "today";
+        if (days < 30) return days + "d ago";
+        const months = Math.floor(days / 30);
+        if (months < 12) return months + "mo ago";
+        return Math.floor(months / 12) + "y ago";
+    }
+    function esc(str){ return (str || "").replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+    /* ============================ RENDER ============================ */
+    function renderSkills(){
+        document.getElementById('skillsGrid').innerHTML = SKILLS.map(s => `
+            <div class="skill-card">
+                <div class="skill-head"><div class="skill-icon" aria-hidden="true">${esc(s.icon)}</div><h3 class="skill-name">${esc(s.name)}</h3></div>
+                <p>${esc(s.desc)}</p>
+                <div class="skill-level"><div class="skill-progress" data-pct="${s.pct}"></div></div>
+                <div class="skill-tags">${s.tags.map(t => `<span>${esc(t)}</span>`).join('')}</div>
+            </div>`).join('');
+    }
+
+    let currentFilter = "All";
+    function renderProjects(){
+        const cats = ["All", ...Array.from(new Set(FEATURED_PROJECTS.map(p => p.cat)))];
+        document.getElementById('filterBar').innerHTML = cats.map(c =>
+            `<button class="filter-btn ${c===currentFilter?'active':''}" onclick="setFilter('${c}')">${esc(c)}</button>`).join('');
+        const list = FEATURED_PROJECTS
+            .map((p, i) => ({ p, i }))
+            .filter(x => currentFilter === "All" || x.p.cat === currentFilter);
+        document.getElementById('projectsContainer').innerHTML = list.map(({ p, i }) => `
+            <div class="project-card ${p.featured ? 'featured-badge' : ''}">
+                <div class="project-header">
+                    <div class="project-cat">${esc(p.cat)}</div>
+                    <h3 class="project-title">${esc(p.title)}</h3>
+                    <div class="project-tech">${p.langs.map(l => `<span class="tech-tag">${esc(l)}</span>`).join('')}</div>
+                </div>
+                <div class="project-body">
+                    <p class="project-description">${esc(p.desc)}</p>
+                    <ul class="project-highlights">${p.highlights.map(h => `<li>${esc(h)}</li>`).join('')}</ul>
+                    <div class="project-actions">
+                        ${p.details ? `<button class="case-btn" onclick="openProject(${i})">Read case study</button>` : '<span></span>'}
+                        <a class="project-link" href="${p.url}" target="_blank" rel="noopener">GitHub →</a>
+                    </div>
+                </div>
+            </div>`).join('');
+        bindTilt();
+    }
+    function setFilter(c){ currentFilter = c; renderProjects(); }
+
+    function renderCoursework(){
+        document.getElementById('courseworkGrid').innerHTML = COURSEWORK.map(c => `
+            <div class="course-card">
+                <div class="num">${esc(c.n)}</div>
+                <h4>${esc(c.t)}</h4>
+                <p>${esc(c.d)}</p>
+            </div>`).join('');
+    }
+
+    function renderRepos(repos){
+        const grid = document.getElementById('repoGrid');
+        const real = repos
+            .filter(r => !r.fork && r.name !== "Doggo457")
+            .sort((a,b) => new Date(b.pushed_at) - new Date(a.pushed_at));
+        renderInsights(real);
+        const list = real.slice(0, 9);
+        if (!list.length){ grid.innerHTML = ''; return; }
+        grid.innerHTML = list.map(r => `
+            <a class="repo-card" href="${esc(r.html_url)}" target="_blank" rel="noopener">
+                <div class="repo-name"><span aria-hidden="true">📦</span> ${esc(r.name)}</div>
+                <div class="repo-desc">${esc(r.description) || "<em style='opacity:.6'>no description</em>"}</div>
+                <div class="repo-meta">
+                    ${r.language ? `<span class="repo-lang"><span class="lang-dot" style="background:${langColor(r.language)}"></span>${esc(r.language)}</span>` : ''}
+                    ${r.stargazers_count ? `<span>★ ${r.stargazers_count}</span>` : ''}
+                    <span>↻ ${timeAgo(r.pushed_at)}</span>
+                </div>
+            </a>`).join('');
+    }
+
+    function renderInsights(real){
+        // "currently building" ticker from the most recently pushed repo
+        const nb = document.getElementById('nowBuilding');
+        if (nb){
+            const latest = real[0];
+            nb.innerHTML = latest
+                ? `<span class="nb-dot">●</span> currently building: <a href="${esc(latest.html_url)}" target="_blank" rel="noopener">${esc(latest.name)}</a> <span style="opacity:.7">· last push ${timeAgo(latest.pushed_at)}</span>`
+                : '';
+        }
+        // language breakdown computed live from the repos
+        const lb = document.getElementById('langBreakdown');
+        if (lb){
+            const counts = {};
+            real.forEach(r => { if (r.language){ counts[r.language] = (counts[r.language] || 0) + 1; } });
+            const entries = Object.entries(counts).sort((a,b) => b[1] - a[1]);
+            const total = entries.reduce((s, e) => s + e[1], 0);
+            if (!total){ lb.innerHTML = ''; return; }
+            const top = entries.slice(0, 6);
+            lb.innerHTML = '<div class="lb-title">// languages across my public repos</div>' + top.map(([lang, n]) => {
+                const pct = Math.round(n / total * 100);
+                return `<div class="lang-row">
+                    <span class="lang-name">${esc(lang)}</span>
+                    <span class="lang-track"><span class="lang-fill" style="background:${langColor(lang)}" data-pct="${pct}"></span></span>
+                    <span class="lang-pct">${pct}%</span>
+                </div>`;
+            }).join('');
+            // animate the bars on the next frame
+            requestAnimationFrame(() => lb.querySelectorAll('.lang-fill').forEach(f => f.style.width = f.dataset.pct + '%'));
+        }
+    }
+
+    function loadRepos(){
+        fetch('https://api.github.com/users/Doggo457/repos?per_page=100&sort=pushed')
+            .then(r => { if(!r.ok) throw new Error('gh'); return r.json(); })
+            .then(repos => { if(Array.isArray(repos) && repos.length) renderRepos(repos); else renderRepos(REPO_FALLBACK); })
+            .catch(() => renderRepos(REPO_FALLBACK));
+    }
+
+    /* ============================ PARTICLES ============================ */
+    const canvas = document.getElementById('particles-canvas');
+    const ctx = canvas.getContext('2d');
+    let W, H, particles = [];
+    const mouse = { x: null, y: null };
+    function sizeCanvas(){ W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
+    sizeCanvas();
+    function accent(){ return getComputedStyle(document.documentElement).getPropertyValue('--primary-rgb').trim() || '0,255,204'; }
+    class P {
+        constructor(){ this.reset(); this.x = Math.random()*W; this.y = Math.random()*H; }
+        reset(){ this.vx = (Math.random()-0.5)*0.4; this.vy = (Math.random()-0.5)*0.4; this.r = Math.random()*1.8+0.6; this.o = Math.random()*0.5+0.2; }
+        update(){
+            this.x += this.vx; this.y += this.vy;
+            if (this.x < 0 || this.x > W) this.vx *= -1;
+            if (this.y < 0 || this.y > H) this.vy *= -1;
+            if (mouse.x !== null){
+                const dx = this.x - mouse.x, dy = this.y - mouse.y, d = Math.hypot(dx, dy);
+                if (d < 120){ this.x += dx/d*1.2; this.y += dy/d*1.2; }
             }
         }
-        
-        // Initialize particles
-        for (let i = 0; i < particleCount; i++) {
-            particles.push(new Particle());
-        }
-        
-        // Animation loop
-        function animate() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            
-            particles.forEach(particle => {
-                particle.update();
-                particle.draw();
-            });
-            
-            // Draw connections
-            particles.forEach((p1, i) => {
-                particles.slice(i + 1).forEach(p2 => {
-                    const dx = p1.x - p2.x;
-                    const dy = p1.y - p2.y;
-                    const distance = Math.sqrt(dx * dx + dy * dy);
-                    
-                    if (distance < 100) {
-                        ctx.beginPath();
-                        ctx.moveTo(p1.x, p1.y);
-                        ctx.lineTo(p2.x, p2.y);
-                        ctx.strokeStyle = `rgba(0, 255, 204, ${0.2 * (1 - distance / 100)})`;
-                        ctx.stroke();
-                    }
-                });
-            });
-            
-            requestAnimationFrame(animate);
-        }
-        
-        animate();
-        
-        // Resize canvas
-        window.addEventListener('resize', () => {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-        });
-        
-        // Smooth scrolling
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                document.querySelector(this.getAttribute('href')).scrollIntoView({
-                    behavior: 'smooth'
-                });
-            });
-        });
-        
-        // Navbar scroll effect
-        window.addEventListener('scroll', () => {
-            const navbar = document.getElementById('navbar');
-            if (window.scrollY > 50) {
-                navbar.classList.add('scrolled');
-            } else {
-                navbar.classList.remove('scrolled');
-            }
-        });
-        
-        // Intersection Observer for fade-in animations
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -100px 0px'
-        };
-        
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
+        draw(){ ctx.beginPath(); ctx.arc(this.x, this.y, this.r, 0, Math.PI*2); ctx.fillStyle = `rgba(${accent()}, ${this.o})`; ctx.fill(); }
+    }
+    function initParticles(){
+        const count = Math.min(110, Math.floor(W*H/14000));
+        particles = Array.from({length: count}, () => new P());
+    }
+    initParticles();
+    function animate(){
+        ctx.clearRect(0,0,W,H);
+        const a = accent();
+        for (const p of particles){ p.update(); p.draw(); }
+        for (let i=0;i<particles.length;i++){
+            for (let j=i+1;j<particles.length;j++){
+                const dx = particles[i].x-particles[j].x, dy = particles[i].y-particles[j].y;
+                const dist = Math.hypot(dx,dy);
+                if (dist < 110){
+                    ctx.beginPath(); ctx.moveTo(particles[i].x, particles[i].y); ctx.lineTo(particles[j].x, particles[j].y);
+                    ctx.strokeStyle = `rgba(${a}, ${0.16*(1-dist/110)})`; ctx.lineWidth = 1; ctx.stroke();
                 }
-            });
-        }, observerOptions);
-        
-        document.querySelectorAll('.fade-in').forEach(el => {
-            observer.observe(el);
+            }
+        }
+        requestAnimationFrame(animate);
+    }
+    const reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    if (reduceMotion){ ctx.clearRect(0, 0, W, H); particles.forEach(p => p.draw()); }
+    else { animate(); }
+    window.addEventListener('resize', () => { sizeCanvas(); initParticles(); if (reduceMotion){ ctx.clearRect(0,0,W,H); particles.forEach(p => p.draw()); } });
+
+    /* ============================ INTERACTIONS ============================ */
+    const glow = document.getElementById('glow');
+    window.addEventListener('mousemove', e => {
+        mouse.x = e.clientX; mouse.y = e.clientY;
+        glow.style.left = e.clientX + 'px'; glow.style.top = e.clientY + 'px'; glow.style.opacity = '1';
+    });
+    window.addEventListener('mouseout', () => { mouse.x = null; mouse.y = null; });
+
+    // Nav scroll + progress bar
+    window.addEventListener('scroll', () => {
+        const navbar = document.getElementById('navbar');
+        navbar.classList.toggle('scrolled', window.scrollY > 50);
+        const h = document.documentElement.scrollHeight - window.innerHeight;
+        document.getElementById('progress-bar').style.width = (h > 0 ? (window.scrollY / h * 100) : 0) + '%';
+    });
+
+    function scrollToId(id){ document.getElementById(id).scrollIntoView({ behavior: 'smooth' }); }
+
+    function toggleMenu(){
+        const nl = document.getElementById('navLinks'), btn = document.getElementById('hamburger');
+        const open = nl.classList.toggle('open');
+        btn.setAttribute('aria-expanded', open); btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+        btn.textContent = open ? '✕' : '☰';
+    }
+    function closeMenu(){
+        const nl = document.getElementById('navLinks'), btn = document.getElementById('hamburger');
+        if (nl.classList.contains('open')){ nl.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-label', 'Open menu'); btn.textContent = '☰'; }
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+        a.addEventListener('click', function(e){
+            const t = document.querySelector(this.getAttribute('href'));
+            if (t){ e.preventDefault(); t.scrollIntoView({ behavior: 'smooth' }); closeMenu(); }
         });
-        
-        // Interactive hover effect for project cards
+    });
+
+    // Fade-in + trigger skill bars / stat counters
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting){
+                entry.target.classList.add('visible');
+                if (entry.target.id === 'skills') document.querySelectorAll('.skill-progress').forEach(b => b.style.width = b.dataset.pct + '%');
+                if (entry.target.id === 'about') animateStats();
+            }
+        });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    let statsDone = false;
+    function animateStats(){
+        if (statsDone) return; statsDone = true;
+        document.querySelectorAll('.stat-value').forEach(el => {
+            const target = +el.dataset.target, suffix = el.dataset.suffix || "", raw = el.dataset.raw === "true";
+            if (raw){ el.textContent = target + suffix; return; }   // show years/full numbers instantly, no count-up
+            let cur = 0; const steps = 45; const inc = target / steps;
+            const tick = () => {
+                cur += inc;
+                if (cur >= target){ el.textContent = target + suffix; }
+                else { el.textContent = Math.floor(cur); requestAnimationFrame(tick); }
+            };
+            tick();
+        });
+    }
+
+    // 3D tilt on project cards
+    function bindTilt(){
         document.querySelectorAll('.project-card').forEach(card => {
-            card.addEventListener('mousemove', (e) => {
+            card.addEventListener('mousemove', e => {
                 const rect = card.getBoundingClientRect();
-                const x = e.clientX - rect.left;
-                const y = e.clientY - rect.top;
-                
-                const centerX = rect.width / 2;
-                const centerY = rect.height / 2;
-                
-                const rotateX = (y - centerY) / 10;
-                const rotateY = (centerX - x) / 10;
-                
-                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.05)`;
+                const x = e.clientX - rect.left, y = e.clientY - rect.top;
+                const rx = (y - rect.height/2) / 18, ry = (rect.width/2 - x) / 18;
+                card.style.transform = `perspective(1000px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-6px)`;
             });
-            
-            card.addEventListener('mouseleave', () => {
-                card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale(1)';
-            });
+            card.addEventListener('mouseleave', () => { card.style.transform = ''; });
         });
-        
-        // Typing effect for subtitle
-        const subtitle = document.querySelector('.subtitle');
-        const text = subtitle.textContent;
-        subtitle.textContent = '';
-        let charIndex = 0;
-        
-        function typeText() {
-            if (charIndex < text.length) {
-                subtitle.textContent += text.charAt(charIndex);
-                charIndex++;
-                setTimeout(typeText, 100);
-            }
-        }
-        
-        setTimeout(typeText, 1000);
-        
-        // Dynamic year in footer
-        const currentYear = new Date().getFullYear();
-        document.querySelector('footer p').textContent = `© ${currentYear} Callum Challinor. Built with passion and clean code.`;
-        
-        // CV Modal Functions
-        function showCV() {
-            document.getElementById('cvModal').classList.add('active');
-            document.body.style.overflow = 'hidden'; // Prevent background scrolling
-        }
-        
-        function hideCV() {
-            document.getElementById('cvModal').classList.remove('active');
-            document.body.style.overflow = 'auto'; // Restore scrolling
-        }
-        
-        // Close modal when clicking outside of it
-        document.getElementById('cvModal').addEventListener('click', function(e) {
-            if (e.target === this) {
-                hideCV();
+    }
+
+
+    /* ============================ TERMINAL ============================ */
+    const termOutput = document.getElementById('termOutput');
+    const termInput = document.getElementById('termInput');
+    const termBody = document.getElementById('termBody');
+    const history = []; let histIdx = -1;
+
+    function focusTerm(){ termInput.focus(); }
+    function printLine(html, cls){ const d = document.createElement('div'); d.className = 't-line ' + (cls||''); d.innerHTML = html; termOutput.appendChild(d); termBody.scrollTop = termBody.scrollHeight; }
+    function printOut(text){ printLine(text, 't-out'); }
+    function printEcho(cmd){ printLine(`<span class="t-prompt">callum@portfolio</span><span class="t-path">:~$</span> <span class="t-cmd">${esc(cmd)}</span>`); }
+
+    const COMMANDS = {
+        help: () => printOut(
+            `available commands:\n` +
+            `  <span class="hl">whoami</span>      who is this guy\n` +
+            `  <span class="hl">skills</span>      languages & tooling\n` +
+            `  <span class="hl">projects</span>    list featured projects\n` +
+            `  <span class="hl">ls</span>          list project repos\n` +
+            `  <span class="hl">cd</span> &lt;x&gt;      jump to a section (projects, contact...)\n` +
+            `  <span class="hl">contact</span>     how to reach me\n` +
+            `  <span class="hl">cv</span>          open my CV\n` +
+            `  <span class="hl">github</span>      open my github\n` +
+            `  <span class="hl">play</span>        play snake :)\n` +
+            `  <span class="hl">theme</span> &lt;x&gt;   cyan / purple / matrix / amber / synthwave\n` +
+            `  <span class="hl">crt</span>         toggle CRT scanlines\n` +
+            `  <span class="hl">neofetch</span>    system info, dev-style\n` +
+            `  <span class="hl">clear</span>       clear the screen\n` +
+            `  tip: press <span class="hl">Tab</span> to autocomplete, <span class="hl">Ctrl/Cmd + K</span> for the palette.\n` +
+            `  ...and a few hidden ones. go on, poke around.`),
+        whoami: () => printOut(
+            `<span class="hl">callum_challinor</span>\n` +
+            `Falkirk, Scotland :: final-year BSc (Hons) Software Development\n` +
+            `University of Stirling (Years 3-4) | Forth Valley College HND (Years 1-2, Grade B)\n` +
+            `status: <span class="hl">hireable</span> -> internships / graduate roles`),
+        skills: () => printOut(
+            `proficient:   <span class="hl">Java, Python</span>\n` +
+            `experienced:  C++, C#\n` +
+            `familiar:     SQL, JavaScript, HTML/CSS, SQF\n` +
+            `tooling:      Git/GitHub, Docker, Spring, .NET, Linux, Apify, Gradle, Agile\n` +
+            `interests:    sockets/networking, compilers, machine learning, automation, PC building`),
+        "cat skills.txt": () => COMMANDS.skills(),
+        projects: () => printOut(
+            FEATURED_PROJECTS.filter(p=>p.featured).map(p => `  <span class="hl">${esc(p.title)}</span> [${p.langs.join(', ')}]`).join('\n') +
+            `\n  -> scroll to #projects or run 'ls' / 'github'`),
+        ls: () => printOut(
+            `Cationary/                       Distributed-Mutual-Exclusion-system/\n` +
+            `a5-triangle-toolsforked/         apify-jobwebsite-scraper/\n` +
+            `apify-substack-scraper/          forestfires_classification_powerpoint/\n` +
+            `Glorping/   Ethical-Hacking/     sokoban-game/\n` +
+            `...and 20 more  ->  github.com/Doggo457`),
+        "ls projects/": () => COMMANDS.ls(),
+        contact: () => printOut(
+            `email:    <span class="hl">callumchallinor456@gmail.com</span>\n` +
+            `phone:    <span class="hl">+44 7932 744970</span>\n` +
+            `linkedin: /in/callum-challinor-92b51030b\n` +
+            `github:   github.com/Doggo457\n` +
+            `[connection open] -> let's build something.`),
+        "./contact --all": () => COMMANDS.contact(),
+        cv: () => { printOut("opening CV..."); showCV(); },
+        github: () => { printOut("opening github.com/Doggo457 ..."); window.open('https://github.com/Doggo457','_blank','noopener'); },
+        neofetch: () => printOut(
+            `       <span class="hl">_____</span>        callum@portfolio\n` +
+            `      / >_  \\       -----------------\n` +
+            `     |  ___  |      OS:     Stirling Honours Year 4\n` +
+            `     | |   | |      Shell:  one big index.html\n` +
+            `      \\_____/       Langs:  Java, Python, C++, C#, JS, SQF\n` +
+            `                    Repos:  29 public @ github.com/Doggo457\n` +
+            `                    Uptime: HND -> BSc, graduating 2027\n` +
+            `                    Status: <span class="hl">open to work</span>`),
+        date: () => printOut(new Date().toString()),
+        theme: (arg) => {
+            const name = (arg || '').trim().toLowerCase();
+            if (name && THEMES[name]){ setTheme(name); printOut(`theme set: <span class="hl">${esc(name)}</span>`); }
+            else if (name){ printOut(`unknown theme '${esc(name)}'. try: cyan, purple, matrix, amber, synthwave`); }
+            else { const t = toggleTheme(); printOut(`theme: <span class="hl">${t}</span> (cycled). try e.g. 'theme matrix', or the top-right button.`); }
+        },
+        "sudo make me a job": () => printOut(
+            `Permission granted. :)\n` +
+            `open to: <span class="hl">internships + graduate roles</span>\n` +
+            `availability: part-time in term, full-time in holidays, remote-friendly\n` +
+            `next step -> run 'contact' or 'cv'`),
+        sudo: () => printOut(`nice try. (psst: try 'sudo make me a job')`),
+        glorp: () => { printOut(">>> GLORPING.exe initialised <<<\n  the Glorping game says hi. you found the easter egg.\n  fun fact: this whole portfolio is one HTML file and a lot of stubbornness.\n  try the Konami code next: ↑↑↓↓←→←→BA"); triggerGlorp(); },
+        matrix: () => { printOut("entering the matrix... (click to exit)"); startMatrix(); },
+        banner: () => printOut(
+            ` ___  ___ _    _    _   _ __  __\n` +
+            `/ __|/ _ \\ |  | |  | | | |  \\/  |   Callum Challinor\n` +
+            `\\__ \\ (_) | |__| |__| |_| | |\\/| |   Software Developer\n` +
+            `|___/\\___/____|____|\\___/|_|  |_|   Stirling · Year 4`),
+        clear: () => { termOutput.innerHTML = ''; },
+        cls: () => { termOutput.innerHTML = ''; },
+        echo: () => {},
+    };
+
+    function runCommand(raw){
+        const cmd = raw.trim();
+        if (!cmd) return;
+        printEcho(cmd);
+        history.push(cmd); histIdx = history.length;
+        const lower = cmd.toLowerCase();
+        if (lower.startsWith('echo ')){ printOut(esc(cmd.slice(5))); return; }
+        if (COMMANDS[lower]){ COMMANDS[lower](); return; }
+        // command + argument fallback (e.g. "cd projects", "theme matrix")
+        const parts = cmd.split(/\s+/);
+        const first = parts[0].toLowerCase();
+        const rest = parts.slice(1).join(' ');
+        if (COMMANDS[first] && ['cat','ls','sudo','echo'].indexOf(first) === -1){ COMMANDS[first](rest); return; }
+        printLine(`command not found: ${esc(cmd)}, type <span class="hl">help</span> for the list`, 't-err');
+    }
+
+    termInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter'){ runCommand(termInput.value); termInput.value = ''; }
+        else if (e.key === 'ArrowUp'){ if (histIdx > 0){ histIdx--; termInput.value = history[histIdx]; } e.preventDefault(); }
+        else if (e.key === 'ArrowDown'){ if (histIdx < history.length-1){ histIdx++; termInput.value = history[histIdx]; } else { histIdx = history.length; termInput.value = ''; } e.preventDefault(); }
+    });
+
+    // Boot sequence: auto-run a couple of commands when terminal scrolls into view
+    let booted = false;
+    const termObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting && !booted){
+                booted = true;
+                printLine(`<span class="t-out">Last login: welcome. interactive shell ready. type <span class="hl">help</span>.</span>`);
+                setTimeout(() => { printEcho('whoami'); COMMANDS.whoami(); }, 600);
+                setTimeout(() => { printEcho('cat skills.txt'); COMMANDS.skills(); }, 1500);
             }
         });
-        
-        // Close modal with Escape key
-        document.addEventListener('keydown', function(e) {
-            if (e.key === 'Escape' && document.getElementById('cvModal').classList.contains('active')) {
-                hideCV();
+    }, { threshold: 0.3 });
+    termObserver.observe(document.getElementById('terminal'));
+
+    /* ============================ THEME ============================ */
+    const THEMES = {
+        cyan:      { primary: '#00ffcc', primaryRgb: '0, 255, 204',  secondary: '#7b2cbf', secondaryRgb: '123, 44, 191' },
+        purple:    { primary: '#b14cff', primaryRgb: '177, 76, 255', secondary: '#00ffcc', secondaryRgb: '0, 255, 204' },
+        matrix:    { primary: '#00ff66', primaryRgb: '0, 255, 102',  secondary: '#0aa84a', secondaryRgb: '10, 168, 74' },
+        amber:     { primary: '#ffb000', primaryRgb: '255, 176, 0',  secondary: '#ff5e00', secondaryRgb: '255, 94, 0' },
+        synthwave: { primary: '#ff2e97', primaryRgb: '255, 46, 151', secondary: '#00e5ff', secondaryRgb: '0, 229, 255' }
+    };
+    const THEME_ORDER = ['cyan', 'purple', 'matrix', 'amber', 'synthwave'];
+    function setTheme(name){
+        const t = THEMES[name]; if (!t) return;
+        const root = document.documentElement;
+        root.style.setProperty('--primary', t.primary); root.style.setProperty('--primary-rgb', t.primaryRgb);
+        root.style.setProperty('--secondary', t.secondary); root.style.setProperty('--secondary-rgb', t.secondaryRgb);
+        const mc = document.querySelector('meta[name=theme-color]'); if (mc) mc.setAttribute('content', t.primary);
+        try { localStorage.setItem('cc-theme', name); } catch(e){}
+        return name;
+    }
+    function toggleTheme(){
+        let cur = 'cyan';
+        try { cur = localStorage.getItem('cc-theme') || 'cyan'; } catch(e){}
+        if (!THEMES[cur]) cur = 'cyan';
+        return setTheme(THEME_ORDER[(THEME_ORDER.indexOf(cur) + 1) % THEME_ORDER.length]);
+    }
+    try { const saved = localStorage.getItem('cc-theme'); if (saved && THEMES[saved] && saved !== 'cyan') setTheme(saved); } catch(e){}
+
+    /* ============================ EASTER EGGS ============================ */
+    // Glitch name intensify on rapid clicks
+    let nameClicks = 0, nameTimer;
+    document.getElementById('glitchName').addEventListener('click', function(){
+        nameClicks++; this.classList.add('intense');
+        clearTimeout(nameTimer);
+        nameTimer = setTimeout(() => { this.classList.remove('intense'); nameClicks = 0; }, 1200);
+        if (nameClicks >= 5){ if (booted) printOut("now you're just showing off 😎"); nameClicks = 0; }
+    });
+
+    // Glorp overlay
+    function triggerGlorp(){
+        const o = document.getElementById('glorp-overlay');
+        o.classList.add('show');
+        setTimeout(() => o.classList.remove('show'), 3500);
+    }
+
+    // Matrix rain
+    let matrixRAF = null, matrixTimeout = null, matrixStop = null;
+    function startMatrix(){
+        // guard re-entry: stop any run already in progress so we never leak an orphaned loop
+        if (matrixStop){ matrixStop(); }
+        const mc = document.getElementById('matrix-canvas');
+        mc.style.display = 'block'; mc.width = window.innerWidth; mc.height = window.innerHeight;
+        const mctx = mc.getContext('2d');
+        const chars = "01アカサタナハマヤラワ<>{}[]();=/\\".split('');
+        const fs = 16, cols = Math.floor(mc.width / fs);
+        const drops = Array(cols).fill(1);
+        const a = accent();
+        function draw(){
+            mctx.fillStyle = 'rgba(5,5,8,0.07)'; mctx.fillRect(0,0,mc.width,mc.height);
+            mctx.fillStyle = `rgb(${a})`; mctx.font = fs + 'px monospace';
+            for (let i=0;i<drops.length;i++){
+                const t = chars[Math.floor(Math.random()*chars.length)];
+                mctx.fillText(t, i*fs, drops[i]*fs);
+                if (drops[i]*fs > mc.height && Math.random() > 0.975) drops[i] = 0;
+                drops[i]++;
             }
-        });
-        
-        // Download CV function
-        function downloadCV() {
-            // Create a text version of the CV
-            const cvText = `CALLUM CHALLINOR
-Software Development Student
-Falkirk, Scotland | callumchallinor456@gmail.com
+            matrixRAF = requestAnimationFrame(draw);
+        }
+        const stop = () => {
+            if (matrixRAF){ cancelAnimationFrame(matrixRAF); matrixRAF = null; }
+            if (matrixTimeout){ clearTimeout(matrixTimeout); matrixTimeout = null; }
+            mc.style.display = 'none'; mc.removeEventListener('click', stop); matrixStop = null;
+        };
+        matrixStop = stop;
+        draw();
+        mc.addEventListener('click', stop);
+        matrixTimeout = setTimeout(stop, 7000);
+    }
+
+    // Konami code
+    const KONAMI = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
+    let kIdx = 0;
+    document.addEventListener('keydown', e => {
+        const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+        kIdx = (k === KONAMI[kIdx]) ? kIdx + 1 : 0;
+        if (kIdx === KONAMI.length){ kIdx = 0; triggerGlorp(); startMatrix(); }
+    });
+
+    // Console banner
+    console.log("%c>_ curious, are we?", "color:#00ffcc;font-size:20px;font-weight:bold;font-family:monospace;");
+    console.log("%cAll of github.com/Doggo457 in one HTML file. Say hi: callumchallinor456@gmail.com", "color:#7b2cbf;font-size:13px;");
+
+    /* ============================ CV MODAL ============================ */
+    let cvLastFocused = null;
+    function showCV(){
+        const modal = document.getElementById('cvModal');
+        cvLastFocused = document.activeElement;
+        modal.classList.add('active'); document.body.style.overflow = 'hidden';
+        const close = modal.querySelector('.cv-close'); if (close) close.focus();
+    }
+    function hideCV(){
+        document.getElementById('cvModal').classList.remove('active'); document.body.style.overflow = 'auto';
+        if (cvLastFocused && cvLastFocused.focus) cvLastFocused.focus();
+    }
+    const cvModalEl = document.getElementById('cvModal');
+    cvModalEl.addEventListener('click', function(e){ if (e.target === this) hideCV(); });
+    cvModalEl.addEventListener('keydown', function(e){
+        if (e.key === 'Escape'){ hideCV(); return; }
+        if (e.key !== 'Tab') return;
+        const f = Array.from(this.querySelectorAll('button, a[href], input, [tabindex]:not([tabindex="-1"])')).filter(el => el.offsetParent !== null);
+        if (!f.length) return;
+        const first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+    });
+
+    /* ============================ PROJECT CASE-STUDY MODAL ============================ */
+    let projLastFocused = null;
+    function openProject(i){
+        const p = FEATURED_PROJECTS[i];
+        if (!p || !p.details) return;
+        const d = p.details;
+        document.getElementById('projTitle').textContent = p.title;
+        document.getElementById('projTech').textContent = p.langs.join(' · ');
+        document.getElementById('projGh').href = p.url;
+        document.getElementById('projBody').innerHTML = `
+            <div class="cv-section"><h3>The problem</h3><p>${esc(d.problem)}</p></div>
+            <div class="cv-section"><h3>How I built it</h3><p>${esc(d.approach)}</p></div>
+            <div class="cv-section"><h3>Highlights</h3><ul>${p.highlights.map(h => `<li class="bullet">${esc(h)}</li>`).join('')}</ul></div>
+            <div class="cv-section"><h3>What I learned</h3><p>${esc(d.learned)}</p></div>
+            <div class="cv-section"><h3>Challenges</h3><p>${esc(d.challenges)}</p></div>`;
+        const modal = document.getElementById('projectModal');
+        projLastFocused = document.activeElement;
+        modal.classList.add('active'); document.body.style.overflow = 'hidden';
+        modal.scrollTop = 0;
+        const close = modal.querySelector('.cv-close'); if (close) close.focus();
+    }
+    function hideProject(){
+        document.getElementById('projectModal').classList.remove('active'); document.body.style.overflow = 'auto';
+        if (projLastFocused && projLastFocused.focus) projLastFocused.focus();
+    }
+    const projModalEl = document.getElementById('projectModal');
+    projModalEl.addEventListener('click', function(e){ if (e.target === this) hideProject(); });
+    projModalEl.addEventListener('keydown', function(e){
+        if (e.key === 'Escape'){ hideProject(); return; }
+        if (e.key !== 'Tab') return;
+        const f = Array.from(this.querySelectorAll('button, a[href], input, [tabindex]:not([tabindex="-1"])')).filter(el => el.offsetParent !== null);
+        if (!f.length) return;
+        const first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+    });
+
+    const CV_TEXT = `CALLUM CHALLINOR
+Software Developer | Final-Year BSc (Hons) Software Development Student
+Falkirk, Scotland
+Phone: +44 7932 744970 | Email: callumchallinor456@gmail.com
 LinkedIn: https://www.linkedin.com/in/callum-challinor-92b51030b/
 GitHub: https://github.com/Doggo457
 
 PROFESSIONAL SUMMARY
-Third-year Software Development student at Stirling University with strong proficiency in Java, Python, C++, and C#. Passionate about creating innovative solutions and building robust software systems.
+Final-year (Year 4) BSc (Hons) Software Development student at the University of Stirling, on track to graduate in 2027 after completing my HND at Forth Valley College (Graded Unit Grade B). Proficient in Java and Python and experienced in C++ and C#, with honours-level work spanning distributed systems, compiler construction, machine learning and full-stack development. Beyond coursework I ship real projects - from Dockerised web apps to Python and JavaScript scrapers on the Apify platform - and I build and tune my own PCs. Seeking an internship or graduate role.
 
 EDUCATION
-BSc (Hons) Software Development
-University of Stirling, Scotland
-September 2022 – Expected June 2026
-Currently in Year 3 of 4
+BSc (Hons) Software Development - University of Stirling, Scotland
+January 2025 - Expected 2027 (Years 3-4, Honours). Currently in Year 4 (final year).
+Honours coursework: Distributed Systems; Languages & Compilers (CSCU9A5); Machine Learning; Computer Security & Ethical Hacking; Databases; Software Engineering.
+
+HND Software Development - Forth Valley College, Scotland
+2022 - 2024 (Years 1-2). Graded Unit: Grade B. Articulated into Year 3 at Stirling.
 
 TECHNICAL SKILLS
-Programming Languages:
-- Proficient: Java, Python
-- Experienced: C++, C#
-- Familiar: SQL, JavaScript, HTML/CSS
-
-Technologies & Tools:
-- Version Control: Git/GitHub
-- Databases: SQL, Database Design
-- Development: Object-Oriented Programming, Agile Methodologies
-- Frameworks: Spring (Java), .NET (C#)
-- Operating Systems: Windows, Linux
+Proficient: Java, Python | Experienced: C++, C# | Familiar: SQL, JavaScript, HTML/CSS, SQF
+Tools: Git/GitHub, Docker, Spring, .NET, Linux, Apify, Gradle, Sockets/TCP, Agile, PC building
 
 PROJECTS
-Cationary | Java-based Application
-- Developed a comprehensive Java application demonstrating object-oriented programming principles
-- Implemented clean code architecture and best practices
-- Created documentation and maintained version control through Git
+Distributed Mutual Exclusion System | Java, TCP Sockets, Swing
+- Token-ring mutual exclusion: a controller coordinates critical-section access across three nodes over raw TCP sockets
+- Components for connection handling, mutex logic, message buffering, logging and graceful shutdown
+- Four-panel GUI (one controller, three nodes) visualising the running system
+
+Triangle Language Compiler (CSCU9A5) | Java, Gradle, picocli, TAM
+- Extended a Triangle-to-TAM compiler with loop-while-do, curly-bracket blocks and a "double" (**) operator
+- Added a constant-folding optimisation pass and an AST statistics visitor
+- Built a picocli CLI for output, AST visualisation, folding and statistics
+
+Cationary (CatDictionary) | Java, SQL, Docker
+- Full-stack Java Swing cat-breed dictionary backed by a SQL database and a Dockerised database container
+- Layered architecture: DAO layer, service layer, factory pattern, auth/login, quiz feature, admin tools
+- Full SE documentation: requirements, inception document, project plan and testing logs
+
+Apify Job Aggregation Scraper | Python, Apify, Docker
+- Python Apify actor aggregating jobs from 14+ boards (Reed, Totaljobs, CV-Library, Indeed, Adzuna, GOV.UK...)
+- Salary parsing with currency detection, cross-board deduplication and filtering
+- Containerised with Docker for serverless deployment on Apify
+
+Apify Substack Scraper | JavaScript, Crawlee, Cheerio, Apify
+- Browser-free Substack scraper on Crawlee's CheerioCrawler via Substack's JSON API
+- Migration-safe state persistence, URL classification, archive pagination and deduplication
+- Supports multiple Apify pricing models; packaged with Docker
+
+Forest Fires Classification (Machine Learning) | Python
+- Supervised ML classification on the forest fires dataset
+- Research poster communicating data prep, modelling and results
+
+KEY STRENGTHS
+- Self-directed builder who ships real projects beyond coursework
+- Strong fundamentals across concurrency, networking, compilers and data
+- Polyglot across Java, Python, C++, C#, JavaScript and SQF
+- DevOps awareness through Docker, Linux and Git/GitHub
+- Clear technical communicator (requirements, testing, design)
 
 AVAILABILITY
-- Part-time during term time (up to 20 hours/week)
-- Full-time during university holidays
-- Flexible schedule for remote work opportunities
-- Available for summer internships 2025`;
-            
-            // Create a blob and download
-            const blob = new Blob([cvText], { type: 'text/plain' });
-            const url = window.URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = 'Callum_Challinor_CV.txt';
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            window.URL.revokeObjectURL(url);
+- Seeking an internship and graduate roles for 2027
+- Part-time in term (up to 20 hrs/week); full-time in holidays
+- Remote-friendly and flexible, based in Falkirk, Scotland`;
+
+    function downloadCV(){
+        const blob = new Blob([CV_TEXT], { type: 'text/plain' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a'); a.href = url; a.download = 'Callum_Challinor_CV.txt';
+        document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+    }
+    function printCV(){ window.print(); }
+
+    function downloadPDF(){
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF();
+        const M = 16, RIGHT = 210 - M, WIDTH = RIGHT - M;
+        const primary = [0, 150, 130], dark = [30, 30, 30], gray = [110, 110, 110];
+        let y = 16;
+        function ensure(h){ if (y + h > 284){ doc.addPage(); y = 16; } }
+        function heading(t){ ensure(11); doc.setFont(undefined,'bold'); doc.setFontSize(12); doc.setTextColor.apply(doc, primary); doc.text(t, M, y); y += 1.5; doc.setDrawColor.apply(doc, primary); doc.setLineWidth(0.4); doc.line(M, y, RIGHT, y); y += 4.5; }
+        function para(t, size){ doc.setFont(undefined,'normal'); doc.setFontSize(size||9.5); doc.setTextColor.apply(doc, dark); const lines = doc.splitTextToSize(t, WIDTH); ensure(lines.length*4.5); doc.text(lines, M, y); y += lines.length*4.5; }
+        function bullet(t){ doc.setFont(undefined,'normal'); doc.setFontSize(9); doc.setTextColor.apply(doc, dark); const lines = doc.splitTextToSize(t, WIDTH-3); ensure(lines.length*4.2); doc.text(lines.map((l,i)=> (i===0?'• ':'  ')+l), M+1, y); y += lines.length*4.2; }
+        function jobTitle(t, tech){ ensure(6); doc.setFont(undefined,'bold'); doc.setFontSize(10); doc.setTextColor.apply(doc, dark); doc.text(t, M, y); if (tech){ const w = doc.getTextWidth(t); doc.setFont(undefined,'italic'); doc.setFontSize(8.5); doc.setTextColor.apply(doc, gray); doc.text('  ' + tech, M + w + 1, y); } y += 4.6; }
+        function gap(h){ y += (h||2); }
+
+        // Header
+        doc.setFont(undefined,'bold'); doc.setFontSize(22); doc.setTextColor.apply(doc, primary);
+        doc.text('CALLUM CHALLINOR', 105, y+4, { align: 'center' }); y += 11;
+        doc.setFont(undefined,'normal'); doc.setFontSize(11); doc.setTextColor.apply(doc, gray);
+        doc.text('Software Developer  |  Final-Year BSc (Hons) Software Development', 105, y, { align: 'center' }); y += 6;
+        doc.setFontSize(9); doc.setTextColor.apply(doc, dark);
+        doc.text('Falkirk, Scotland  |  +44 7932 744970  |  callumchallinor456@gmail.com', 105, y, { align: 'center' }); y += 5;
+        doc.setTextColor(0, 90, 200);
+        doc.textWithLink('LinkedIn', 90, y, { url: 'https://www.linkedin.com/in/callum-challinor-92b51030b/' });
+        doc.setTextColor.apply(doc, gray); doc.text('  |  ', 103, y);
+        doc.setTextColor(0, 90, 200);
+        doc.textWithLink('GitHub: github.com/Doggo457', 110, y, { url: 'https://github.com/Doggo457' });
+        y += 8;
+
+        heading('PROFESSIONAL SUMMARY');
+        para('Final-year (Year 4) BSc (Hons) Software Development student at the University of Stirling, on track to graduate in 2027 after completing my HND at Forth Valley College (Graded Unit Grade B). Proficient in Java and Python and experienced in C++ and C#, with honours-level work spanning distributed systems, compiler construction, machine learning and full-stack development. Beyond coursework I ship real projects - from Dockerised web apps to Python and JavaScript scrapers on the Apify platform - and I build and tune my own PCs. Seeking an internship or graduate role.');
+        gap();
+
+        heading('EDUCATION');
+        jobTitle('BSc (Hons) Software Development - University of Stirling, Scotland');
+        para('January 2025 - Expected 2027  |  Years 3-4 (Honours)  |  Currently Year 4 (final year)', 9);
+        para('Honours coursework: Distributed Systems; Languages & Compilers (CSCU9A5); Machine Learning; Computer Security & Ethical Hacking; Databases; Software Engineering.', 9);
+        gap(1.5);
+        jobTitle('HND Software Development - Forth Valley College, Scotland');
+        para('2022 - 2024  |  Years 1-2  |  Graded Unit: Grade B. Articulated directly into Year 3 at Stirling.', 9);
+        gap();
+
+        heading('TECHNICAL SKILLS');
+        bullet('Proficient: Java, Python');
+        bullet('Experienced: C++, C#');
+        bullet('Familiar: SQL, JavaScript, HTML/CSS, SQF');
+        bullet('Tools & Tech: Git/GitHub, Docker, Spring, .NET, Linux, Apify, Gradle, Sockets/TCP networking, Agile, PC building');
+        gap();
+
+        heading('PROJECTS');
+        jobTitle('Distributed Mutual Exclusion System', '| Java, TCP Sockets, Swing');
+        bullet('Token-ring mutual exclusion: a controller coordinates critical-section access across three nodes over raw TCP sockets');
+        bullet('Components for connection handling, mutex logic, message buffering, logging and graceful shutdown');
+        bullet('Four-panel GUI (one controller, three nodes) visualising the running system');
+        gap(1.5);
+        jobTitle('Triangle Language Compiler (CSCU9A5)', '| Java, Gradle, picocli, TAM');
+        bullet('Extended a Triangle-to-TAM compiler with loop-while-do, curly-bracket blocks and a "double" (**) operator');
+        bullet('Added a constant-folding optimisation pass and an AST statistics visitor over the syntax tree');
+        bullet('Built a professional picocli CLI for output, AST visualisation, folding and statistics');
+        gap(1.5);
+        jobTitle('Cationary (CatDictionary)', '| Java, SQL, Docker');
+        bullet('Full-stack Java Swing cat-breed dictionary backed by a SQL database and a separate Dockerised database container');
+        bullet('Layered architecture: DAO layer, service layer with interfaces/impls, factory pattern, auth/login, quiz feature, admin tools');
+        bullet('Full software-engineering documentation: requirements, inception document, project plan and testing logs');
+        gap(1.5);
+        jobTitle('Apify Job Aggregation Scraper', '| Python, Apify, Docker');
+        bullet('Python Apify actor aggregating jobs from 14+ boards across UK/US/EU (Reed, Totaljobs, CV-Library, Indeed, Adzuna, GOV.UK and more)');
+        bullet('Salary parsing with currency detection (GBP/USD/EUR), cross-board deduplication and filtering by type/location/salary');
+        bullet('Containerised with Docker for serverless deployment on the Apify platform');
+        gap(1.5);
+        jobTitle('Apify Substack Scraper', '| JavaScript, Crawlee, Cheerio, Apify');
+        bullet("Browser-free Substack scraper on Crawlee's CheerioCrawler via Substack's public JSON API");
+        bullet('Migration-safe state persistence, URL classification, archive pagination and deduplication');
+        bullet('Supports multiple Apify pricing models; packaged with Docker');
+        gap(1.5);
+        jobTitle('Forest Fires Classification (Machine Learning)', '| Python');
+        bullet('Supervised ML classification on the forest fires dataset, modelling fire occurrence from environmental features');
+        bullet('Research poster communicating data preparation, modelling approach and results to a non-specialist audience');
+        gap();
+
+        heading('KEY STRENGTHS');
+        bullet('Self-directed builder who ships real, working projects (Dockerised apps, Apify scrapers, automation bots) beyond coursework');
+        bullet('Strong fundamentals across concurrency, networking, compilers and data, applied in honours-level Java projects');
+        bullet('Polyglot and adaptable - comfortable across Java, Python, C++, C#, JavaScript and SQF');
+        bullet('Practical DevOps awareness through Docker, Linux and Git/GitHub; clear technical communicator');
+        gap();
+
+        heading('AVAILABILITY');
+        bullet('Seeking an internship and graduate roles for 2027');
+        bullet('Part-time during term time (up to 20 hours/week); full-time during university holidays');
+        bullet('Remote-friendly and flexible, based in Falkirk, Scotland');
+
+        doc.save('Callum_Challinor_CV.pdf');
+    }
+
+    /* ============================ INIT ============================ */
+    renderSkills();
+    renderProjects();
+    renderCoursework();
+    loadRepos();
+    document.getElementById('footerText').innerHTML = `© ${new Date().getFullYear()} Callum Challinor · built with neon, particles &amp; one big HTML file <span class="heart">♥</span>`;
+    </script>
+
+    <!-- ===== Snake game · ⌘K palette · CRT · autocomplete · service worker (additive) ===== -->
+    <script>
+    (function(){
+        const $ = id => document.getElementById(id);
+
+        /* ---------- CRT toggle ---------- */
+        let crtOn = false;
+        function toggleCrt(){ crtOn = !crtOn; $('crt').classList.toggle('on', crtOn); try { localStorage.setItem('cc-crt', crtOn ? '1' : '0'); } catch(e){} return crtOn; }
+        try { if (localStorage.getItem('cc-crt') === '1') toggleCrt(); } catch(e){}
+
+        /* ---------- Snake mini-game ---------- */
+        const canvas = $('gameCanvas');
+        const gctx = canvas ? canvas.getContext('2d') : null;
+        const CELL = 20, GRID = canvas ? canvas.width / CELL : 20;
+        let snake, dir, nextDir, food, gameLoop, score = 0, best = 0, gameRunning = false;
+        try { best = parseInt(localStorage.getItem('cc-snake-best') || '0', 10) || 0; } catch(e){}
+        function placeFood(){
+            do { food = { x: Math.floor(Math.random() * GRID), y: Math.floor(Math.random() * GRID) }; }
+            while (snake.some(s => s.x === food.x && s.y === food.y));
         }
-        
-        // Download PDF function
-        function downloadPDF() {
-            const { jsPDF } = window.jspdf;
-            const doc = new jsPDF();
-            
-            // Set colors
-            const primaryColor = [0, 255, 204]; // Cyan
-            const textColor = [40, 40, 40]; // Dark gray
-            const lightGray = [100, 100, 100];
-            
-            let yPosition = 20;
-            
-            // Header
-            doc.setFontSize(24);
-            doc.setTextColor(...primaryColor);
-            doc.setFont(undefined, 'bold');
-            doc.text('CALLUM CHALLINOR', 105, yPosition, { align: 'center' });
-            
-            yPosition += 10;
-            doc.setFontSize(14);
-            doc.setTextColor(...lightGray);
-            doc.setFont(undefined, 'normal');
-            doc.text('Software Development Student', 105, yPosition, { align: 'center' });
-            
-            // Contact info
-            yPosition += 15;
-            doc.setFontSize(10);
-            doc.setTextColor(...textColor);
-            doc.text('Falkirk, Scotland | callumchallinor456@gmail.com', 105, yPosition, { align: 'center' });
-            
-            yPosition += 6;
-            doc.setTextColor(0, 100, 200);
-            doc.textWithLink('LinkedIn', 75, yPosition, { url: 'https://www.linkedin.com/in/callum-challinor-92b51030b/' });
-            doc.text(' | ', 100, yPosition);
-            doc.textWithLink('GitHub', 105, yPosition, { url: 'https://github.com/Doggo457' });
-            
-            // Professional Summary
-            yPosition += 15;
-            doc.setFontSize(14);
-            doc.setTextColor(...primaryColor);
-            doc.setFont(undefined, 'bold');
-            doc.text('PROFESSIONAL SUMMARY', 20, yPosition);
-            
-            yPosition += 7;
-            doc.setFontSize(10);
-            doc.setTextColor(...textColor);
-            doc.setFont(undefined, 'normal');
-            const summaryText = 'Third-year Software Development student at Stirling University with strong proficiency in Java, Python, C++, and C#. Passionate about creating innovative solutions and building robust software systems. Actively seeking part-time or internship opportunities to apply academic knowledge to real-world challenges while completing my degree.';
-            const summaryLines = doc.splitTextToSize(summaryText, 170);
-            doc.text(summaryLines, 20, yPosition);
-            yPosition += summaryLines.length * 5;
-            
-            // Education
-            yPosition += 10;
-            doc.setFontSize(14);
-            doc.setTextColor(...primaryColor);
-            doc.setFont(undefined, 'bold');
-            doc.text('EDUCATION', 20, yPosition);
-            
-            yPosition += 7;
-            doc.setFontSize(11);
-            doc.setTextColor(...textColor);
-            doc.setFont(undefined, 'bold');
-            doc.text('BSc (Hons) Software Development', 20, yPosition);
-            
-            yPosition += 5;
-            doc.setFont(undefined, 'normal');
-            doc.setFontSize(10);
-            doc.text('University of Stirling, Scotland', 20, yPosition);
-            
-            yPosition += 5;
-            doc.text('September 2022 - Expected June 2026', 20, yPosition);
-            
-            yPosition += 5;
-            doc.setFont(undefined, 'italic');
-            doc.text('Currently in Year 3 of 4', 20, yPosition);
-            
-            // Technical Skills
-            yPosition += 10;
-            doc.setFontSize(14);
-            doc.setTextColor(...primaryColor);
-            doc.setFont(undefined, 'bold');
-            doc.text('TECHNICAL SKILLS', 20, yPosition);
-            
-            yPosition += 7;
-            doc.setFontSize(10);
-            doc.setTextColor(...textColor);
-            doc.setFont(undefined, 'bold');
-            doc.text('Programming Languages:', 20, yPosition);
-            
-            yPosition += 5;
-            doc.setFont(undefined, 'normal');
-            doc.text('• Proficient: Java, Python', 25, yPosition);
-            yPosition += 5;
-            doc.text('• Experienced: C++, C#', 25, yPosition);
-            yPosition += 5;
-            doc.text('• Familiar: SQL, JavaScript, HTML/CSS', 25, yPosition);
-            
-            yPosition += 7;
-            doc.setFont(undefined, 'bold');
-            doc.text('Technologies & Tools:', 20, yPosition);
-            
-            yPosition += 5;
-            doc.setFont(undefined, 'normal');
-            doc.text('• Version Control: Git/GitHub', 25, yPosition);
-            yPosition += 5;
-            doc.text('• Databases: SQL, Database Design', 25, yPosition);
-            yPosition += 5;
-            doc.text('• Development: Object-Oriented Programming, Agile Methodologies', 25, yPosition);
-            yPosition += 5;
-            doc.text('• Frameworks: Spring (Java), .NET (C#)', 25, yPosition);
-            yPosition += 5;
-            doc.text('• Operating Systems: Windows, Linux', 25, yPosition);
-            
-            // Projects
-            yPosition += 10;
-            doc.setFontSize(14);
-            doc.setTextColor(...primaryColor);
-            doc.setFont(undefined, 'bold');
-            doc.text('PROJECTS', 20, yPosition);
-            
-            yPosition += 7;
-            doc.setFontSize(11);
-            doc.setTextColor(...textColor);
-            doc.setFont(undefined, 'bold');
-            doc.text('Cationary - Java Application', 20, yPosition);
-            
-            yPosition += 5;
-            doc.setFont(undefined, 'normal');
-            doc.setFontSize(10);
-            doc.text('• Developed comprehensive Java application demonstrating OOP principles', 25, yPosition);
-            yPosition += 5;
-            doc.text('• Implemented clean code architecture and best practices', 25, yPosition);
-            yPosition += 5;
-            doc.text('• Created documentation and maintained version control through Git', 25, yPosition);
-            
-            yPosition += 7;
-            doc.setFont(undefined, 'bold');
-            doc.setFontSize(11);
-            doc.text('Personal Software Projects', 20, yPosition);
-            
-            yPosition += 5;
-            doc.setFont(undefined, 'normal');
-            doc.setFontSize(10);
-            doc.text('• Actively develop software solutions to explore new technologies', 25, yPosition);
-            yPosition += 5;
-            doc.text('• Build and optimize custom PC configurations', 25, yPosition);
-            yPosition += 5;
-            doc.text('• Contribute to personal repository of scripts and utilities', 25, yPosition);
-            
-            // Check if we need a new page
-            if (yPosition > 240) {
-                doc.addPage();
-                yPosition = 20;
+        function drawGame(){
+            const css = getComputedStyle(document.documentElement);
+            const prim = (css.getPropertyValue('--primary') || '#00ffcc').trim();
+            const sec = (css.getPropertyValue('--secondary') || '#7b2cbf').trim();
+            gctx.clearRect(0, 0, canvas.width, canvas.height);
+            gctx.fillStyle = sec; gctx.fillRect(food.x * CELL + 3, food.y * CELL + 3, CELL - 6, CELL - 6);
+            snake.forEach((s, i) => { gctx.fillStyle = prim; gctx.globalAlpha = i === 0 ? 1 : 0.55; gctx.fillRect(s.x * CELL + 1, s.y * CELL + 1, CELL - 2, CELL - 2); });
+            gctx.globalAlpha = 1;
+        }
+        function tick(){
+            dir = nextDir;
+            const head = { x: snake[0].x + dir.x, y: snake[0].y + dir.y };
+            if (head.x < 0 || head.y < 0 || head.x >= GRID || head.y >= GRID || snake.some(s => s.x === head.x && s.y === head.y)){ endGame(); return; }
+            snake.unshift(head);
+            if (head.x === food.x && head.y === food.y){ score++; $('gameScore').textContent = score; placeFood(); }
+            else { snake.pop(); }
+            drawGame();
+        }
+        function endGame(){
+            clearInterval(gameLoop); gameRunning = false;
+            if (score > best){ best = score; try { localStorage.setItem('cc-snake-best', String(best)); } catch(e){} $('gameBest').textContent = best; }
+            $('gameMsg').innerHTML = `game over &middot; score ${score} &middot; press <b>Enter</b> to retry, <b>Esc</b> to quit`;
+        }
+        function startSnake(){
+            if (!canvas) return;
+            $('gameOverlay').classList.add('active'); document.body.style.overflow = 'hidden';
+            snake = [{x:10,y:10},{x:9,y:10},{x:8,y:10}]; dir = {x:1,y:0}; nextDir = {x:1,y:0}; score = 0;
+            $('gameScore').textContent = '0'; $('gameBest').textContent = best; $('gameMsg').textContent = '';
+            placeFood(); drawGame(); gameRunning = true;
+            clearInterval(gameLoop); gameLoop = setInterval(tick, 110);
+        }
+        function stopSnake(){ clearInterval(gameLoop); gameRunning = false; $('gameOverlay').classList.remove('active'); document.body.style.overflow = 'auto'; }
+        const DIRS = { ArrowUp:{x:0,y:-1}, ArrowDown:{x:0,y:1}, ArrowLeft:{x:-1,y:0}, ArrowRight:{x:1,y:0}, w:{x:0,y:-1}, s:{x:0,y:1}, a:{x:-1,y:0}, d:{x:1,y:0} };
+        document.addEventListener('keydown', e => {
+            if (!$('gameOverlay').classList.contains('active')) return;
+            if (e.key === 'Escape'){ e.stopPropagation(); stopSnake(); return; }
+            if (e.key === 'Enter' && !gameRunning){ e.stopPropagation(); startSnake(); return; }
+            const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+            const nd = DIRS[k];
+            if (nd){ e.preventDefault(); e.stopPropagation(); if (!(nd.x === -dir.x && nd.y === -dir.y)) nextDir = nd; }
+        }, true);
+        $('gameOverlay').addEventListener('click', e => { if (e.target === $('gameOverlay')) stopSnake(); });
+
+        /* ---------- Command palette ---------- */
+        const ACTIONS = [
+            { name: 'View CV', ic: '▤', run: () => showCV() },
+            { name: 'Download CV (PDF)', ic: '↓', run: () => downloadPDF() },
+            { name: 'Download CV (TXT)', ic: '↓', run: () => downloadCV() },
+            { name: 'Go to Projects', ic: '→', run: () => scrollToId('projects') },
+            { name: 'Go to Terminal', ic: '→', run: () => scrollToId('terminal') },
+            { name: 'Go to Skills', ic: '→', run: () => scrollToId('skills') },
+            { name: 'Go to About', ic: '→', run: () => scrollToId('about') },
+            { name: 'Go to Coursework', ic: '→', run: () => scrollToId('coursework') },
+            { name: 'Go to Contact', ic: '→', run: () => scrollToId('contact') },
+            { name: 'Open GitHub', ic: '@', run: () => window.open('https://github.com/Doggo457', '_blank', 'noopener') },
+            { name: 'Open LinkedIn', ic: '@', run: () => window.open('https://www.linkedin.com/in/callum-challinor-92b51030b/', '_blank', 'noopener') },
+            { name: 'Email Callum', ic: '@', run: () => { location.href = 'mailto:callumchallinor456@gmail.com'; } },
+            { name: 'Cycle theme', ic: '#', run: () => toggleTheme() },
+            { name: 'Theme: cyan', ic: '#', run: () => setTheme('cyan') },
+            { name: 'Theme: purple', ic: '#', run: () => setTheme('purple') },
+            { name: 'Theme: matrix', ic: '#', run: () => setTheme('matrix') },
+            { name: 'Theme: amber', ic: '#', run: () => setTheme('amber') },
+            { name: 'Theme: synthwave', ic: '#', run: () => setTheme('synthwave') },
+            { name: 'Toggle CRT effect', ic: '#', run: () => toggleCrt() },
+            { name: 'Play Snake', ic: '★', run: () => startSnake() }
+        ];
+        let palSel = 0, palFiltered = ACTIONS.slice(), palLastFocused = null;
+        function renderPalette(){
+            const list = $('paletteList');
+            if (!palFiltered.length){ list.innerHTML = '<div class="palette-empty">no matches</div>'; return; }
+            list.innerHTML = palFiltered.map((a, i) =>
+                `<div class="palette-item ${i === palSel ? 'sel' : ''}" data-i="${i}"><span class="pi-ic">${a.ic}</span> ${a.name}</div>`).join('');
+            const sel = list.querySelector('.sel'); if (sel) sel.scrollIntoView({ block: 'nearest' });
+        }
+        function filterPalette(q){
+            q = q.toLowerCase().trim();
+            palFiltered = q ? ACTIONS.filter(a => a.name.toLowerCase().includes(q)) : ACTIONS.slice();
+            palSel = 0; renderPalette();
+        }
+        function openPalette(){
+            palLastFocused = document.activeElement;
+            $('palette').classList.add('active'); palFiltered = ACTIONS.slice(); palSel = 0; renderPalette();
+            const inp = $('paletteInput'); inp.value = ''; setTimeout(() => inp.focus(), 30);
+        }
+        function closePalette(){ $('palette').classList.remove('active'); if (palLastFocused && palLastFocused.focus) palLastFocused.focus(); }
+        function runPaletteSel(){ const a = palFiltered[palSel]; if (a){ closePalette(); setTimeout(a.run, 50); } }
+        $('paletteInput').addEventListener('input', e => filterPalette(e.target.value));
+        $('paletteInput').addEventListener('keydown', e => {
+            if (e.key === 'ArrowDown'){ e.preventDefault(); palSel = Math.min(palSel + 1, palFiltered.length - 1); renderPalette(); }
+            else if (e.key === 'ArrowUp'){ e.preventDefault(); palSel = Math.max(palSel - 1, 0); renderPalette(); }
+            else if (e.key === 'Enter'){ e.preventDefault(); runPaletteSel(); }
+            else if (e.key === 'Escape'){ e.preventDefault(); closePalette(); }
+        });
+        $('paletteList').addEventListener('click', e => { const it = e.target.closest('.palette-item'); if (it){ palSel = +it.dataset.i; runPaletteSel(); } });
+        $('palette').addEventListener('click', e => { if (e.target === $('palette')) closePalette(); });
+        document.addEventListener('keydown', e => {
+            if ((e.metaKey || e.ctrlKey) && (e.key === 'k' || e.key === 'K')){ e.preventDefault(); $('palette').classList.contains('active') ? closePalette() : openPalette(); }
+        });
+
+        /* ---------- extra terminal commands + Tab autocomplete ---------- */
+        if (typeof COMMANDS !== 'undefined'){
+            COMMANDS.play = () => { printOut("launching snake... arrow keys / WASD, Esc to quit"); startSnake(); };
+            COMMANDS.snake = COMMANDS.play;
+            COMMANDS.crt = () => printOut(toggleCrt() ? "CRT mode: <span class=\"hl\">on</span>" : "CRT mode: off");
+            COMMANDS.palette = () => { printOut("opening command palette (Ctrl/Cmd + K)..."); openPalette(); };
+            COMMANDS.history = () => printOut(history.length ? history.map((h, i) => `  ${i + 1}  ${esc(h)}`).join('\n') : "no history yet");
+            COMMANDS.cd = (arg) => {
+                const target = (arg || '').replace(/[\/~.#]/g, '').trim().toLowerCase();
+                const map = { '': 'home', home: 'home', about: 'about', skills: 'skills', projects: 'projects', terminal: 'terminal', coursework: 'coursework', contact: 'contact' };
+                if (Object.prototype.hasOwnProperty.call(map, target)){ printOut(`-> /${map[target]}`); scrollToId(map[target]); }
+                else printLine(`cd: no such section: ${esc(arg || '')}`, 't-err');
+            };
+            const termInputEl = $('termInput');
+            if (termInputEl){
+                termInputEl.addEventListener('keydown', e => {
+                    if (e.key !== 'Tab') return;
+                    e.preventDefault();
+                    const val = termInputEl.value.toLowerCase().trim();
+                    if (!val) return;
+                    const names = Object.keys(COMMANDS).filter(n => n.indexOf(' ') === -1);
+                    const matches = names.filter(n => n.indexOf(val) === 0);
+                    if (matches.length === 1){ termInputEl.value = matches[0]; }
+                    else if (matches.length > 1){ printEcho(termInputEl.value); printOut(matches.join('   ')); }
+                });
             }
-            
-            // Key Strengths
-            yPosition += 10;
-            doc.setFontSize(14);
-            doc.setTextColor(...primaryColor);
-            doc.setFont(undefined, 'bold');
-            doc.text('KEY STRENGTHS', 20, yPosition);
-            
-            yPosition += 7;
-            doc.setFontSize(10);
-            doc.setTextColor(...textColor);
-            doc.setFont(undefined, 'normal');
-            doc.text('• Problem Solving: Strong analytical skills with ability to break down complex problems', 25, yPosition);
-            yPosition += 5;
-            doc.text('• Self-Directed Learning: Continuously explore new programming paradigms', 25, yPosition);
-            yPosition += 5;
-            doc.text('• Team Collaboration: Experience with group projects using version control', 25, yPosition);
-            yPosition += 5;
-            doc.text('• Hardware Expertise: Deep understanding through PC building experience', 25, yPosition);
-            yPosition += 5;
-            doc.text('• Adaptability: Comfortable working across multiple programming languages', 25, yPosition);
-            
-            // Availability
-            yPosition += 10;
-            doc.setFontSize(14);
-            doc.setTextColor(...primaryColor);
-            doc.setFont(undefined, 'bold');
-            doc.text('AVAILABILITY', 20, yPosition);
-            
-            yPosition += 7;
-            doc.setFontSize(10);
-            doc.setTextColor(...textColor);
-            doc.setFont(undefined, 'normal');
-            doc.text('• Part-time during term time (up to 20 hours/week)', 25, yPosition);
-            yPosition += 5;
-            doc.text('• Full-time during university holidays', 25, yPosition);
-            yPosition += 5;
-            doc.text('• Flexible schedule for remote work opportunities', 25, yPosition);
-            yPosition += 5;
-            doc.text('• Available for summer internships 2025', 25, yPosition);
-            
-            // Save the PDF
-            doc.save('Callum_Challinor_CV.pdf');
         }
-        
-        // Print CV function
-        function printCV() {
-            window.print();
+
+        /* ---------- service worker (offline support) ---------- */
+        if ('serviceWorker' in navigator && location.protocol === 'https:'){
+            window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); });
         }
+    })();
     </script>
 </body>
 </html>

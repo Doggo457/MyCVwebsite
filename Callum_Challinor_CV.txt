@@ -1,0 +1,71 @@
+CALLUM CHALLINOR
+Software Developer | Final-Year BSc (Hons) Software Development Student
+Falkirk, Scotland
+Phone: +44 7932 744970 | Email: callumchallinor456@gmail.com
+LinkedIn: https://www.linkedin.com/in/callum-challinor-92b51030b/
+GitHub: https://github.com/Doggo457
+
+PROFESSIONAL SUMMARY
+Final-year (Year 4) BSc (Hons) Software Development student at the University of Stirling, on track to graduate in 2027 after completing my HND at Forth Valley College (Graded Unit Grade B). Proficient in Java and Python and experienced in C++ and C#, with honours-level work spanning distributed systems, compiler construction, machine learning and full-stack development. Beyond coursework I ship real projects - from Dockerised web apps to Python and JavaScript scrapers on the Apify platform - and I build and tune my own PCs. Seeking an internship or graduate role to turn this practical, self-directed experience into production software.
+
+EDUCATION
+BSc (Hons) Software Development - University of Stirling, Scotland
+January 2025 - Expected 2027 (Years 3-4, Honours)
+Currently in Year 4, the final honours year.
+Honours coursework: Distributed Systems; Languages & Compilers (CSCU9A5); Machine Learning; Computer Security & Ethical Hacking; Databases; Software Engineering.
+
+HND Software Development - Forth Valley College, Scotland
+2022 - 2024 (Years 1-2)
+Graded Unit: Grade B. Articulated directly into Year 3 of the BSc (Hons) at the University of Stirling.
+
+TECHNICAL SKILLS
+Programming Languages:
+- Proficient: Java, Python
+- Experienced: C++, C#
+- Familiar: SQL, JavaScript, HTML/CSS, SQF
+Tools & Technologies: Git/GitHub, Docker, Spring, .NET, Linux, Apify, Gradle, Sockets/TCP networking, Agile, PC building/hardware
+
+PROJECTS
+
+Distributed Mutual Exclusion System | Java, TCP Sockets, Swing
+- Built a token-ring mutual exclusion system in which a controller coordinates critical-section access across three nodes communicating over raw TCP sockets
+- Designed components for connection handling, mutex logic, message buffering, logging and graceful shutdown to keep concurrency safe and observable
+- Visualised the running system through a four-panel GUI (one controller and three nodes)
+
+Triangle Language Compiler (CSCU9A5) | Java, Gradle, picocli, TAM
+- Extended an educational Triangle-to-TAM compiler with new language features, including a loop-while-do control structure, curly-bracket block syntax and a "double" (**) operator implemented as syntactic sugar
+- Added a constant-folding optimisation pass and an AST statistics visitor that walks the syntax tree to report node counts
+- Built a professional picocli command-line interface exposing output, AST visualisation, folding and statistics options
+
+Cationary (CatDictionary) | Java, SQL, Docker
+- Developed a full-stack Java Swing cat-breed dictionary application backed by a SQL database, deployed via a separate Dockerised database container for reproducible setup
+- Engineered a layered architecture: DAO data-access layer, a service layer with interfaces and implementations, a factory pattern, user authentication/login, an interactive quiz feature and admin tools
+- Authored full software-engineering documentation: functional and non-functional requirements, an inception document, project plan and testing logs
+
+Apify Job Aggregation Scraper | Python, Apify, Docker
+- Built a Python Apify actor that aggregates job listings from 14+ boards across the UK, US and EU (Reed, Totaljobs, CV-Library, Indeed, Adzuna, GOV.UK and more) into one deduplicated dataset
+- Implemented salary parsing with currency detection (GBP/USD/EUR), cross-board deduplication and filtering by job type, location and minimum salary
+- Containerised the actor with Docker for serverless deployment on the Apify platform
+
+Apify Substack Scraper | JavaScript, Crawlee, Cheerio, Apify
+- Built a browser-free Substack scraper as an Apify actor, extracting publications, posts, authors, comments and recommendations via Substack's public JSON API using Crawlee's CheerioCrawler
+- Implemented migration-safe state persistence, URL classification, archive pagination and deduplication for reliable large runs
+- Supported multiple Apify pricing models and packaged the actor with Docker
+
+Forest Fires Classification (Machine Learning) | Python
+- Completed a machine-learning classification assignment on the forest fires dataset, framing fire occurrence as a supervised classification problem
+- Produced an academic research poster communicating the data preparation, modelling approach and results to a non-specialist audience
+
+KEY STRENGTHS
+- Self-directed builder who ships real, working projects (Dockerised apps, Apify scrapers, automation bots) well beyond coursework
+- Strong fundamentals across concurrency, networking, compilers and data, applied in honours-level Java projects
+- Polyglot and adaptable - comfortable moving between Java, Python, C++, C#, JavaScript and SQF
+- Practical DevOps awareness through Docker, Linux and Git/GitHub
+- Clear technical communicator who documents requirements, testing and design and presents results to non-specialists
+- Hands-on hardware knowledge from PC building, giving a solid grasp of computer architecture and troubleshooting
+
+AVAILABILITY
+- Seeking an internship and graduate roles for 2027
+- Part-time during term time (up to 20 hours/week)
+- Full-time during university holidays
+- Remote-friendly and flexible, based in Falkirk, Scotland

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { width: 1200px; height: 630px; overflow: hidden; }
+    body {
+        font-family: 'Segoe UI', system-ui, sans-serif; color: #fff;
+        background: radial-gradient(ellipse at 75% -10%, #1a0540 0%, #0a0a0a 55%, #050505 100%);
+        position: relative;
+        display: grid; grid-template-columns: 1.15fr 1fr; align-items: center;
+        padding: 64px 70px;
+    }
+    .grid-lines {
+        position: absolute; inset: 0;
+        background-image:
+            linear-gradient(rgba(0,255,204,0.05) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(0,255,204,0.05) 1px, transparent 1px);
+        background-size: 48px 48px;
+    }
+    .left { position: relative; z-index: 2; }
+    .badge {
+        display: inline-flex; align-items: center; gap: 10px; font-family: 'Consolas', monospace;
+        font-size: 19px; color: #00ffcc; border: 1px solid rgba(0,255,204,0.4);
+        background: rgba(0,255,204,0.07); padding: 9px 18px; border-radius: 50px; margin-bottom: 26px;
+    }
+    .dot { width: 12px; height: 12px; border-radius: 50%; background: #2ecc71; box-shadow: 0 0 12px #2ecc71; }
+    h1 {
+        font-size: 78px; line-height: 1.0; font-weight: 800; letter-spacing: -1px; text-transform: uppercase;
+    }
+    h1 .accent {
+        background: linear-gradient(120deg, #00ffcc, #b14cff);
+        -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .role { font-family: 'Consolas', monospace; font-size: 27px; color: #00ffcc; margin: 22px 0 26px; }
+    .role .caret { color: #b14cff; }
+    .tags { display: flex; flex-wrap: wrap; gap: 10px; max-width: 560px; }
+    .tag {
+        font-family: 'Consolas', monospace; font-size: 18px; color: #d9c6ff;
+        background: rgba(123,44,191,0.22); padding: 6px 14px; border-radius: 8px;
+    }
+    .right { position: relative; z-index: 2; }
+    .terminal {
+        background: rgba(6,8,12,0.92); border: 1px solid rgba(255,255,255,0.12); border-radius: 14px;
+        font-family: 'Consolas', monospace; box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+        overflow: hidden;
+    }
+    .tbar { display: flex; align-items: center; gap: 8px; padding: 13px 14px; background: rgba(255,255,255,0.04); border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .ttitle { color: rgba(255,255,255,0.5); font-size: 16px; }
+    .ttitle b { color: #00ffcc; opacity: 0.7; font-weight: 400; margin-right: 6px; }
+    .tctrl { margin-left: auto; display: flex; gap: 6px; }
+    .tbtn { width: 28px; height: 20px; display: grid; place-items: center; border-radius: 4px; font-size: 13px; color: rgba(255,255,255,0.5); background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); }
+    .tbody { padding: 22px; font-size: 19px; line-height: 1.75; }
+    .tbody .p { color: #00ffcc; }
+    .tbody .o { color: rgba(255,255,255,0.85); }
+    .tbody .hl { color: #b14cff; }
+    .foot {
+        position: absolute; bottom: 40px; left: 70px; right: 70px; z-index: 2;
+        display: flex; justify-content: space-between; align-items: center;
+        font-family: 'Consolas', monospace; font-size: 19px; color: rgba(255,255,255,0.55);
+        border-top: 1px solid rgba(255,255,255,0.08); padding-top: 20px;
+    }
+    .foot .hl { color: #00ffcc; }
+</style>
+</head>
+<body>
+    <div class="grid-lines"></div>
+    <div class="left">
+        <div class="badge"><span class="dot"></span> open to internships &amp; graduate roles</div>
+        <h1>Callum<br><span class="accent">Challinor</span></h1>
+        <div class="role">&gt; software_developer<span class="caret">█</span></div>
+        <div class="tags">
+            <span class="tag">Java</span><span class="tag">Python</span><span class="tag">C++</span>
+            <span class="tag">Distributed Systems</span><span class="tag">Compilers</span><span class="tag">Docker</span>
+        </div>
+    </div>
+    <div class="right">
+        <div class="terminal">
+            <div class="tbar"><span class="ttitle"><b>&gt;_</b>callum@portfolio: ~</span><span class="tctrl"><span class="tbtn">&#8211;</span><span class="tbtn">&#9633;</span><span class="tbtn">&#10005;</span></span></div>
+            <div class="tbody">
+                <div><span class="p">$</span> <span class="o">whoami</span></div>
+                <div class="o">final-year BSc (Hons) Software Dev</div>
+                <div class="o">University of Stirling, Scotland</div>
+                <div><span class="p">$</span> <span class="o">cat status.txt</span></div>
+                <div class="o"><span class="hl">29</span> public repos · <span class="hl">hireable</span></div>
+            </div>
+        </div>
+    </div>
+    <div class="foot">
+        <span>github.com/<span class="hl">Doggo457</span></span>
+        <span>callumchallinor.tiiny.site</span>
+    </div>
+</body>
+</html>
